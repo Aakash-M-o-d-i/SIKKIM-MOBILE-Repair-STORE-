@@ -1,0 +1,360 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Reparo - High-Voltage Device Repair</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-container": "#cfd0d0",
+                    "surface-container": "#201f1f",
+                    "inverse-on-surface": "#313030",
+                    "on-tertiary-fixed-variant": "#454747",
+                    "tertiary-fixed": "#e2e2e2",
+                    "surface-bright": "#3a3939",
+                    "secondary-container": "#D4FF00",
+                    "tertiary": "#c6c6c7",
+                    "error-container": "#93000a",
+                    "on-primary-fixed": "#000866",
+                    "on-error-container": "#ffdad6",
+                    "surface-variant": "#353534",
+                    "surface-container-highest": "#353534",
+                    "secondary": "#ffffff",
+                    "on-secondary": "#2a3400",
+                    "primary-fixed": "#dfe0ff",
+                    "secondary-fixed-dim": "#D4FF00",
+                    "surface-tint": "#bdc2ff",
+                    "on-primary-container": "#c8ccff",
+                    "on-error": "#690005",
+                    "surface-container-lowest": "#0e0e0e",
+                    "on-surface-variant": "#c5c5d9",
+                    "outline": "#8f8fa2",
+                    "on-secondary-container": "#596c00",
+                    "surface-container-low": "#1c1b1b",
+                    "error": "#ffb4ab",
+                    "surface-dim": "#131313",
+                    "secondary-fixed": "#D4FF00",
+                    "on-background": "#e5e2e1",
+                    "surface": "#131313",
+                    "primary-fixed-dim": "#bdc2ff",
+                    "on-secondary-fixed-variant": "#3e4c00",
+                    "on-surface": "#e5e2e1",
+                    "on-secondary-fixed": "#171e00",
+                    "surface-container-high": "#2a2a2a",
+                    "tertiary-container": "#575959",
+                    "background": "#000000",
+                    "inverse-primary": "#3546ed",
+                    "primary": "#D4FF00",
+                    "inverse-surface": "#e5e2e1",
+                    "on-primary": "#0012a0",
+                    "tertiary-fixed-dim": "#c6c6c7",
+                    "on-tertiary-fixed": "#1a1c1c",
+                    "outline-variant": "#454656",
+                    "on-tertiary": "#2f3131",
+                    "on-primary-fixed-variant": "#0e24d6",
+                    "primary-container": "#2d3fe7"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0px",
+                    "lg": "0px",
+                    "xl": "0px",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "64px",
+                    "section-padding": "120px",
+                    "base": "4px",
+                    "margin-mobile": "20px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Montserrat"],
+                    "label-bold": ["Montserrat"],
+                    "body-lg": ["Montserrat"],
+                    "display-2xl": ["Montserrat"],
+                    "headline-lg": ["Montserrat"],
+                    "display-lg": ["Montserrat"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["32px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-bold": ["14px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "500"}],
+                    "display-2xl": ["120px", {"lineHeight": "110px", "letterSpacing": "-0.05em", "fontWeight": "900"}],
+                    "headline-lg": ["48px", {"lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "display-lg": ["72px", {"lineHeight": "72px", "letterSpacing": "-0.03em", "fontWeight": "800"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .aurelia-border {
+            border: 3px solid #D4FF00;
+        }
+        .aurelia-text-stroke {
+            -webkit-text-stroke: 1px #D4FF00;
+            color: transparent;
+        }
+        .aurelia-hover:hover {
+            background-color: #D4FF00;
+            color: #000000;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface">
+<!-- TopNavBar (from COMPONENTS_14) -->
+<header class="fixed top-0 w-full z-50 bg-background border-b-4 border-secondary-fixed flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4">
+<div class="flex items-center gap-4">
+<span class="font-display-lg text-display-lg text-secondary-fixed tracking-tighter leading-none">REPARO</span>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-secondary-fixed font-label-bold text-label-bold border-b-2 border-secondary-fixed pb-1 active:translate-y-1 transition-all" href="#">Services</a>
+<a class="text-on-background font-label-bold text-label-bold hover:bg-secondary-fixed hover:text-on-secondary-fixed transition-colors duration-200 px-2 py-1 active:translate-y-1" href="#">Pricing</a>
+<a class="text-on-background font-label-bold text-label-bold hover:bg-secondary-fixed hover:text-on-secondary-fixed transition-colors duration-200 px-2 py-1 active:translate-y-1" href="#">Warranty</a>
+<a class="text-on-background font-label-bold text-label-bold hover:bg-secondary-fixed hover:text-on-secondary-fixed transition-colors duration-200 px-2 py-1 active:translate-y-1" href="#">Location</a>
+</nav>
+<div class="flex items-center gap-6">
+<button class="material-symbols-outlined text-secondary-fixed hover:bg-secondary-fixed hover:text-on-secondary-fixed p-1 transition-colors">search</button>
+<button class="bg-secondary-fixed text-on-secondary-fixed px-6 py-2 font-label-bold text-label-bold uppercase active:translate-y-1 transition-all">
+            BOOK REPAIR
+        </button>
+</div>
+</header>
+<main class="pt-[100px]">
+<!-- Hero Section: Electric Blue Block -->
+<section class="relative min-h-[600px] flex items-center bg-[#0000FF] overflow-hidden">
+<div class="absolute inset-0 overflow-hidden">
+<img class="w-full h-full object-cover mix-blend-multiply opacity-50 filter grayscale" data-alt="Technical repair background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiAeReALh7jto6JtI7X5EUnN00_lDqaxYGKODampmU6xgacSauMrYA0ZnKJ0dO6zJTdsvDraZWfUYG0kYYpo2dGi2_H2xOIskIuh4Ex4OIbdXpGVoDd3uvd2CpYYgQahgGfIKqqImWkkiBrLZtgB2O2JuM3KJm_ycYtGaefnigLHdc4JhsES0rveyYZmiT8NvLuEUZV0STAA5bOUqG_Sry30BNR4F_o8DoXuHHxWL4gBDTkR3mZoT9ocW77Qgpvm-ncs8JTLSApks">
+<div class="absolute inset-0 bg-gradient-to-r from-[#0000FF] via-transparent to-transparent"></div>
+</div>
+<div class="relative z-10 px-margin-mobile md:px-margin-desktop w-full max-w-7xl">
+<div class="flex flex-col gap-6">
+<span class="text-secondary-fixed uppercase tracking-widest font-label-bold text-lg">SYSTEM OVERHAUL</span>
+<h1 class="text-white font-display-2xl text-[80px] md:text-display-2xl leading-[0.9] uppercase italic">Professional<br><span class="aurelia-text-stroke">Repair</span><br>Services</h1>
+<p class="text-white font-body-lg text-body-lg max-w-xl opacity-90">High-voltage technical solutions for elite hardware. We don't just fix; we optimize.</p>
+<div class="flex flex-wrap gap-4 mt-4">
+<button class="bg-secondary-fixed text-black px-10 py-4 font-label-bold text-lg uppercase active:translate-y-1 transition-all">View Our Work</button>
+<button class="border-2 border-secondary-fixed text-secondary-fixed px-10 py-4 font-label-bold text-lg uppercase hover:bg-secondary-fixed hover:text-black active:translate-y-1 transition-all">Contact Expert</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Marquee Banner Style -->
+<div class="bg-secondary-fixed py-4 overflow-hidden border-y-4 border-black">
+<div class="flex whitespace-nowrap animate-marquee">
+<span class="text-black font-display-lg text-4xl uppercase px-8">FAST TURNAROUND • OEM PARTS • EXPERT ENGINEERS • 90-DAY WARRANTY • </span>
+<span class="text-black font-display-lg text-4xl uppercase px-8">FAST TURNAROUND • OEM PARTS • EXPERT ENGINEERS • 90-DAY WARRANTY • </span>
+</div>
+</div>
+<!-- Services Grid: Deep Charcoal Background -->
+<section class="bg-surface py-section-padding px-margin-mobile md:px-margin-desktop">
+<div class="max-w-container-max mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-end mb-24 gap-8">
+<h2 class="font-display-lg text-display-lg uppercase leading-none">Our Core<br><span class="text-secondary-fixed">Services</span></h2>
+<div class="max-w-md text-on-surface-variant font-body-md border-l-4 border-secondary-fixed pl-6">
+                    Comprehensive diagnostics and high-precision component-level restoration for all modern electronics.
+                </div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-0 border-t-2 border-l-2 border-secondary-fixed/30">
+<!-- Service Cards with Bold Borders -->
+<div class="group bg-surface-container-low p-12 border-r-2 border-b-2 border-secondary-fixed/30 hover:bg-[#0000FF] transition-all duration-300">
+<div class="w-16 h-16 bg-secondary-fixed text-black flex items-center justify-center mb-8 group-hover:bg-white transition-colors">
+<span class="material-symbols-outlined text-4xl">smartphone</span>
+</div>
+<h3 class="font-headline-lg text-3xl uppercase mb-4 text-white">Screen<br>Replacement</h3>
+<p class="text-on-surface-variant font-body-md mb-8 group-hover:text-white/80">Shattered displays restored to factory perfection using original OEM components.</p>
+<button class="flex items-center gap-2 text-secondary-fixed font-label-bold uppercase group-hover:text-white">
+                        Book Now <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+<div class="group bg-surface-container-low p-12 border-r-2 border-b-2 border-secondary-fixed/30 hover:bg-[#0000FF] transition-all duration-300">
+<div class="w-16 h-16 bg-secondary-fixed text-black flex items-center justify-center mb-8 group-hover:bg-white transition-colors">
+<span class="material-symbols-outlined text-4xl">battery_charging_full</span>
+</div>
+<h3 class="font-headline-lg text-3xl uppercase mb-4 text-white">Battery<br>Replacement</h3>
+<p class="text-on-surface-variant font-body-md mb-8 group-hover:text-white/80">Renew your device's lifespan with high-capacity certified power units.</p>
+<button class="flex items-center gap-2 text-secondary-fixed font-label-bold uppercase group-hover:text-white">
+                        Book Now <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+<div class="group bg-surface-container-low p-12 border-r-2 border-b-2 border-secondary-fixed/30 hover:bg-[#0000FF] transition-all duration-300">
+<div class="w-16 h-16 bg-secondary-fixed text-black flex items-center justify-center mb-8 group-hover:bg-white transition-colors">
+<span class="material-symbols-outlined text-4xl">terminal</span>
+</div>
+<h3 class="font-headline-lg text-3xl uppercase mb-4 text-white">Software<br>Fixing</h3>
+<p class="text-on-surface-variant font-body-md mb-8 group-hover:text-white/80">OS crashes, malware infections, and high-level performance bottlenecks resolved.</p>
+<button class="flex items-center gap-2 text-secondary-fixed font-label-bold uppercase group-hover:text-white">
+                        Book Now <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+<div class="group bg-surface-container-low p-12 border-r-2 border-b-2 border-secondary-fixed/30 hover:bg-[#0000FF] transition-all duration-300">
+<div class="w-16 h-16 bg-secondary-fixed text-black flex items-center justify-center mb-8 group-hover:bg-white transition-colors">
+<span class="material-symbols-outlined text-4xl">usb</span>
+</div>
+<h3 class="font-headline-lg text-3xl uppercase mb-4 text-white">Charging Port<br>Repair</h3>
+<p class="text-on-surface-variant font-body-md mb-8 group-hover:text-white/80">Expert soldering and connector replacement to restore efficient power delivery.</p>
+<button class="flex items-center gap-2 text-secondary-fixed font-label-bold uppercase group-hover:text-white">
+                        Book Now <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+<div class="group bg-surface-container-low p-12 border-r-2 border-b-2 border-secondary-fixed/30 hover:bg-[#0000FF] transition-all duration-300">
+<div class="w-16 h-16 bg-secondary-fixed text-black flex items-center justify-center mb-8 group-hover:bg-white transition-colors">
+<span class="material-symbols-outlined text-4xl">water_drop</span>
+</div>
+<h3 class="font-headline-lg text-3xl uppercase mb-4 text-white">Water Damage<br>Repair</h3>
+<p class="text-on-surface-variant font-body-md mb-8 group-hover:text-white/80">Advanced ultrasonic cleaning and component-level repair to salvage moisture damage.</p>
+<button class="flex items-center gap-2 text-secondary-fixed font-label-bold uppercase group-hover:text-white">
+                        Book Now <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+<div class="group bg-surface-container-low p-12 border-r-2 border-b-2 border-secondary-fixed/30 hover:bg-[#0000FF] transition-all duration-300">
+<div class="w-16 h-16 bg-secondary-fixed text-black flex items-center justify-center mb-8 group-hover:bg-white transition-colors">
+<span class="material-symbols-outlined text-4xl">photo_camera</span>
+</div>
+<h3 class="font-headline-lg text-3xl uppercase mb-4 text-white">Camera<br>Repair</h3>
+<p class="text-on-surface-variant font-body-md mb-8 group-hover:text-white/80">Precise lens and sensor replacement to restore crystal clear photography.</p>
+<button class="flex items-center gap-2 text-secondary-fixed font-label-bold uppercase group-hover:text-white">
+                        Book Now <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Why Choose Us: High Impact Bento -->
+<section class="bg-black py-section-padding px-margin-mobile md:px-margin-desktop overflow-hidden border-t-8 border-[#0000FF]">
+<div class="max-w-container-max mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+<div class="md:col-span-2 bg-[#0000FF] p-12 border-b-8 border-secondary-fixed">
+<h2 class="font-display-lg text-5xl uppercase mb-6 italic">Why Elite Choose Us</h2>
+<p class="text-white/90 font-body-lg mb-8">We combine certified expertise with premium hardware components to deliver unmatched reliability in every circuit.</p>
+<div class="flex items-center gap-6">
+<div class="flex -space-x-4">
+<img class="w-12 h-12 rounded-full border-4 border-black" data-alt="Technician" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBGn7O6v-qV3wyuu9hGzFfsGkijUylVdb1Wpzf5PIdY_kdTMvTyBAoRhNgriXWUl45xevfTTmXQWyvuzmQfG-SxllcM9R982Kgk81foAwdM9L-I8QR4LJvzZi7RiOCay1vbCfZbBnhjBlJE1IChv67aXENBLTBzeZ7D5bmy0g-q2bEhvAqvjr53uhyUE2xmOsCiXA2sTm-kGEbJWNUzULEMPg4IS9nSvj65IDYNpDeo5W28gbylF08MzOk-pZ7oRXnQ80gJszkfaM">
+<img class="w-12 h-12 rounded-full border-4 border-black" data-alt="Technician" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZPNh-WHMiXrVZYKD4whpU3Sh3lJoslVkBOlCcIDNTC8aTqAgMSB5r4DoP2DfhxRhcvPaADlGmtIX1-L_dNfz9ruNWwihmkHysoc8XLV3tOFwJWtAFG9_MC9l8woQiqZkkqU0aHAccxssfDZDHMEEqrNn-8h-age3Fvde3yFhhEthpvg9KCAi9MNG7pWrLT5q-IWqpG9cjXzfFO1Ipi55YcX3F0LWeTc9-0bw3e-g5nPDPjpH5XG9um0jLYP0AxoItm48f-c4eqCQ">
+</div>
+<span class="text-secondary-fixed font-label-bold uppercase">10k+ Hardware Salvages</span>
+</div>
+</div>
+<div class="bg-surface-container-high p-8 aurelia-border flex flex-col justify-between">
+<span class="material-symbols-outlined text-secondary-fixed text-5xl">bolt</span>
+<div>
+<h4 class="font-headline-lg text-2xl uppercase mb-2">60 Min Sync</h4>
+<p class="text-on-surface-variant font-body-sm">Most repairs optimized within an hour in our high-tech terminal.</p>
+</div>
+</div>
+<div class="bg-surface-container-high p-8 aurelia-border flex flex-col justify-between">
+<span class="material-symbols-outlined text-secondary-fixed text-5xl">workspace_premium</span>
+<div>
+<h4 class="font-headline-lg text-2xl uppercase mb-2">Full Guarantee</h4>
+<p class="text-on-surface-variant font-body-sm">90-day hardware warranty on every component installed.</p>
+</div>
+</div>
+<div class="md:col-span-4 bg-surface-container-low border-2 border-secondary-fixed p-12 flex flex-col md:flex-row items-center justify-between gap-8">
+<div class="max-w-2xl">
+<h3 class="font-display-lg text-4xl uppercase mb-4 text-white">Need an Instant Diagnostic?</h3>
+<p class="text-on-surface-variant font-body-md">Our neural diagnostic tool provides a free quote in seconds.</p>
+</div>
+<button class="bg-secondary-fixed text-black px-12 py-5 font-label-bold text-xl uppercase hover:scale-105 transition-transform">Get Quote Now</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA -->
+<section class="py-section-padding px-margin-mobile md:px-margin-desktop bg-[#0000FF]">
+<div class="max-w-5xl mx-auto text-center">
+<h2 class="text-white font-display-2xl text-6xl md:text-8xl uppercase italic mb-8">Reconnect<br><span class="aurelia-text-stroke">Your Life</span></h2>
+<div class="flex flex-wrap justify-center gap-12 mt-12">
+<div class="flex items-center gap-4 text-white">
+<div class="w-16 h-16 border-2 border-secondary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary-fixed text-3xl">phone_in_talk</span>
+</div>
+<div class="text-left">
+<p class="text-sm uppercase font-label-bold opacity-70">Direct Line</p>
+<p class="text-xl font-headline-lg">+1 (234) 567-890</p>
+</div>
+</div>
+<div class="flex items-center gap-4 text-white">
+<div class="w-16 h-16 border-2 border-secondary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary-fixed text-3xl">schedule</span>
+</div>
+<div class="text-left">
+<p class="text-sm uppercase font-label-bold opacity-70">Operational Hours</p>
+<p class="text-xl font-headline-lg">09:00 - 20:00 (M-S)</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer (from COMPONENTS_14) -->
+<footer class="w-full bg-surface-container-lowest border-t-4 border-secondary-fixed grid grid-cols-1 md:grid-cols-2 gap-gutter px-margin-mobile md:px-margin-desktop py-section-padding">
+<div class="flex flex-col gap-8">
+<span class="font-display-2xl text-display-2xl text-secondary-fixed leading-none">REPARO</span>
+<p class="text-on-surface font-body-md text-body-md max-w-md">Precision engineering for modern hardware. Restoring functionality with high-voltage expertise and OEM certification.</p>
+</div>
+<div class="grid grid-cols-2 gap-8">
+<div class="flex flex-col gap-4">
+<h4 class="text-secondary-fixed font-bold uppercase tracking-widest">Resources</h4>
+<a class="text-on-surface font-body-md text-body-md hover:text-secondary-fixed transition-colors" href="#">Terms of Service</a>
+<a class="text-on-surface font-body-md text-body-md hover:text-secondary-fixed transition-colors" href="#">Privacy Policy</a>
+<a class="text-on-surface font-body-md text-body-md hover:text-secondary-fixed transition-colors" href="#">Contact Support</a>
+<a class="text-on-surface font-body-md text-body-md hover:text-secondary-fixed transition-colors" href="#">Repair Status</a>
+</div>
+<div class="flex flex-col gap-6">
+<h4 class="text-secondary-fixed font-bold uppercase tracking-widest">Join The Network</h4>
+<div class="flex gap-4">
+<a class="w-12 h-12 aurelia-border flex items-center justify-center hover:bg-secondary-fixed hover:text-black transition-all" href="#">
+<span class="material-symbols-outlined">share</span>
+</a>
+<a class="w-12 h-12 aurelia-border flex items-center justify-center hover:bg-secondary-fixed hover:text-black transition-all" href="#">
+<span class="material-symbols-outlined">public</span>
+</a>
+</div>
+<p class="text-on-surface text-xs mt-auto">© 2024 REPARO TECH. ALL RIGHTS RESERVED.</p>
+</div>
+</div>
+</footer>
+<style>
+    @keyframes marquee {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+        animation: marquee 20s linear infinite;
+    }
+</style>
+<script>
+    // Micro-interactions
+    document.querySelectorAll('button, a').forEach(elem => {
+        elem.addEventListener('mousedown', () => {
+            elem.style.transform = 'translateY(2px)';
+        });
+        elem.addEventListener('mouseup', () => {
+            elem.style.transform = 'translateY(0)';
+        });
+    });
+
+    // Sticky header shift
+    window.addEventListener('scroll', () => {
+        const header = document.querySelector('header');
+        if (window.scrollY > 20) {
+            header.style.backgroundColor = 'rgba(0,0,0,0.95)';
+        } else {
+            header.style.backgroundColor = '#000000';
+        }
+    });
+</script>
+</body></html>

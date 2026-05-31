@@ -1,0 +1,370 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,700;0,800;0,900;1,800;1,900&family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[#0F0F0F] text-white font-body overflow-x-hidden selection:bg-secondary-fixed selection:text-black;
+  }
+}
+
+@layer utilities {
+  .heavy-border {
+    border: 4px solid #D4FF00;
+  }
+  .heavy-border-white {
+    border: 4px solid #ffffff;
+  }
+  .heavy-border-black {
+    border: 4px solid #000000;
+  }
+  .text-outline {
+    -webkit-text-stroke: 1px #ffffff;
+    color: transparent;
+  }
+  .text-outline-neon {
+    -webkit-text-stroke: 1.5px #D4FF00;
+    color: transparent;
+  }
+  .brutal-shadow {
+    box-shadow: 8px 8px 0px 0px #000000;
+  }
+  .brutal-shadow-neon {
+    box-shadow: 8px 8px 0px 0px #D4FF00;
+  }
+  .brutal-shadow-white {
+    box-shadow: 6px 6px 0px 0px #ffffff;
+  }
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Material Symbols Adjustments */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* Scroll Ticker Animation */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: fit-content;
+  animation: marquee 25s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Custom Hardware-Accelerated Floating Animation */
+@keyframes float-brutal {
+  0% { transform: translateY(0px) rotate(-2deg); }
+  50% { transform: translateY(-8px) rotate(1deg); }
+  100% { transform: translateY(0px) rotate(-2deg); }
+}
+
+.animate-float-brutal {
+  animation: float-brutal 4s ease-in-out infinite;
+}
+
+/* Page View Fade-In & Slide Transitions */
+.view-enter {
+  opacity: 0;
+  transform: translateY(15px);
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@starting-style {
+  .view-enter {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+}
+
+.view-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Smooth reveal class triggered by scroll */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Custom design scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #131313;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2D3FE7;
+  border: 2px solid #131313;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D4FF00;
+}
+
+/* ==========================================================================
+   BRUTALIST HIGH-CONTRAST LIGHT MODE STYLE OVERRIDES (html:not(.dark))
+   ========================================================================== */
+
+html:not(.dark) {
+  --background-color: #F9FAFB;
+  --on-background: #0F0F0F;
+}
+
+html:not(.dark) body {
+  background-color: #F9FAFB !important;
+  color: #0F0F0F !important;
+}
+
+/* Global Section and Page background resets - Exclude solid dark badges/components */
+html:not(.dark) section:not(.bg-primary):not(.bg-secondary-fixed),
+html:not(.dark) section.bg-zinc-950,
+html:not(.dark) section.bg-background,
+html:not(.dark) div.bg-zinc-950,
+html:not(.dark) div.bg-zinc-900,
+html:not(.dark) main {
+  background-color: #F9FAFB !important;
+}
+
+/* Card Surfaces and Header/Footer layouts */
+html:not(.dark) .bg-zinc-900,
+html:not(.dark) .bg-zinc-800,
+html:not(.dark) .bg-\[\#131313\],
+html:not(.dark) .bg-\[\#0F0F0F\],
+html:not(.dark) header,
+html:not(.dark) footer {
+  background-color: #FFFFFF !important;
+  color: #0F0F0F !important;
+  border-color: #000000 !important;
+}
+
+/* Force bg-primary-container to keep its brand-blue background for the premium Shop seasonal hero banner */
+html:not(.dark) .bg-primary-container {
+  background-color: #2D3FE7 !important;
+  border-color: #FFFFFF !important;
+}
+
+/* Keep text inside primary-container hero banner crisp white and readable */
+html:not(.dark) .bg-primary-container p,
+html:not(.dark) .bg-primary-container h1,
+html:not(.dark) .bg-primary-container h2,
+html:not(.dark) .bg-primary-container h3,
+html:not(.dark) .bg-primary-container h4,
+html:not(.dark) .bg-primary-container h5,
+html:not(.dark) .bg-primary-container span:not(.text-secondary-fixed) {
+  color: #FFFFFF !important;
+}
+
+/* 
+   FORCE DARK TEXT GENERALLY IN LIGHT MODE
+   This targets h1, h2, h3, h4, h5, p, spans, and labels across white backgrounds.
+*/
+html:not(.dark) p,
+html:not(.dark) h1,
+html:not(.dark) h2,
+html:not(.dark) h3,
+html:not(.dark) h4,
+html:not(.dark) h5,
+html:not(.dark) label,
+html:not(.dark) span:not(.material-symbols-outlined):not(.text-secondary-fixed):not(.text-outline-neon):not(.text-outline) {
+  color: #0F0F0F !important;
+}
+
+/* Keep text overlays inside absolute containers (like Gallery bento cards) crisp white */
+html:not(.dark) .absolute h3,
+html:not(.dark) .absolute h1,
+html:not(.dark) .absolute h2,
+html:not(.dark) .absolute p,
+html:not(.dark) .absolute span:not(.bg-secondary-fixed):not(.text-outline-neon):not(.text-secondary-fixed) {
+  color: #FFFFFF !important;
+}
+
+html:not(.dark) .absolute .text-outline {
+  -webkit-text-stroke: 1px #FFFFFF !important;
+  color: transparent !important;
+}
+
+/* Keep text color correct for specific utility colors in light mode */
+html:not(.dark) .text-secondary-fixed {
+  color: #2D3FE7 !important; /* In light mode, neon-lime-text turns to gorgeous high-contrast blue */
+}
+
+/* Keep text-secondary-fixed as neon yellow on solid black badges/containers */
+html:not(.dark) .bg-black .text-secondary-fixed,
+html:not(.dark) span.bg-black,
+html:not(.dark) span.bg-black * {
+  color: #D4FF00 !important;
+}
+
+/* 
+   BUT PRESERVE LIGHT TEXT FOR CONTAINERS THAT ACTUALLY REMAIN DARK
+   These are:
+   - Blue containers (.bg-primary)
+   - Solid black buttons (button.bg-black, .btn-sub, etc.)
+   - Chat agents or explicit dark badges/components that we want to keep dark
+*/
+html:not(.dark) .bg-primary p,
+html:not(.dark) .bg-primary h1,
+html:not(.dark) .bg-primary h2,
+html:not(.dark) .bg-primary h3,
+html:not(.dark) .bg-primary h4,
+html:not(.dark) .bg-primary h5,
+html:not(.dark) .bg-primary span:not(.material-symbols-outlined),
+html:not(.dark) .bg-primary label,
+
+html:not(.dark) button.bg-black,
+html:not(.dark) button.bg-black p,
+html:not(.dark) button.bg-black h1,
+html:not(.dark) button.bg-black h2,
+html:not(.dark) button.bg-black h3,
+html:not(.dark) button.bg-black h4,
+html:not(.dark) button.bg-black h5,
+html:not(.dark) button.bg-black span:not(.material-symbols-outlined),
+
+html:not(.dark) .bg-black:not(section):not(div.p-10) p,
+html:not(.dark) .bg-black:not(section):not(div.p-10) h1,
+html:not(.dark) .bg-black:not(section):not(div.p-10) h2,
+html:not(.dark) .bg-black:not(section):not(div.p-10) h3,
+html:not(.dark) .bg-black:not(section):not(div.p-10) h4,
+html:not(.dark) .bg-black:not(section):not(div.p-10) h5,
+html:not(.dark) .bg-black:not(section):not(div.p-10) span:not(.material-symbols-outlined) {
+  /* Restores original dark-mode color (white/neutral) inside these dark-contrast containers */
+  color: #FFFFFF !important;
+}
+
+/* Explicitly restore yellow/lime fixed colors inside dark containers */
+html:not(.dark) .bg-primary .text-secondary-fixed,
+html:not(.dark) button.bg-black .text-secondary-fixed {
+  color: #D4FF00 !important;
+}
+
+/* Spans inside brand pills or active buttons should retain their black text inside yellow containers */
+html:not(.dark) .bg-secondary-fixed,
+html:not(.dark) .bg-secondary-fixed p,
+html:not(.dark) .bg-secondary-fixed h1,
+html:not(.dark) .bg-secondary-fixed h2,
+html:not(.dark) .bg-secondary-fixed h3,
+html:not(.dark) .bg-secondary-fixed h4,
+html:not(.dark) .bg-secondary-fixed h5,
+html:not(.dark) .bg-secondary-fixed span:not(.material-symbols-outlined) {
+  color: #000000 !important;
+}
+
+/* Border configurations */
+html:not(.dark) .border-white,
+html:not(.dark) .border-zinc-700,
+html:not(.dark) .border-zinc-800,
+html:not(.dark) .border-zinc-900,
+html:not(.dark) .heavy-border-white {
+  border-color: #000000 !important;
+}
+
+/* Custom Outlined typography and text effects */
+html:not(.dark) .text-outline {
+  -webkit-text-stroke: 1px #000000 !important;
+  color: transparent !important;
+}
+
+html:not(.dark) .text-outline-neon {
+  -webkit-text-stroke: 1.5px #2D3FE7 !important; /* Electric Blue outline for premium contrast */
+  color: #2D3FE7 !important; /* High contrast vibrant blue fill for extreme visibility */
+}
+
+/* Brutalist black outline shadows in light mode */
+html:not(.dark) .brutal-shadow-white {
+  box-shadow: 6px 6px 0px 0px #000000 !important;
+}
+
+/* Dynamic Interactive buttons overrides */
+html:not(.dark) button.bg-black,
+html:not(.dark) .btn-sub,
+html:not(.dark) a.bg-black {
+  background-color: #000000 !important;
+  color: #FFFFFF !important;
+  border-color: #000000 !important;
+}
+
+html:not(.dark) button.bg-secondary-fixed,
+html:not(.dark) .btn-main,
+html:not(.dark) a.bg-secondary-fixed {
+  background-color: #D4FF00 !important;
+  color: #000000 !important;
+  border-color: #000000 !important;
+}
+
+html:not(.dark) button.text-white:not(.bg-black *),
+html:not(.dark) button.text-zinc-400 {
+  color: #0F0F0F !important;
+}
+
+html:not(.dark) button.text-secondary-fixed {
+  color: #2D3FE7 !important;
+  border-color: #2D3FE7 !important;
+}
+
+/* Keep interactive hover cards working in light mode */
+html:not(.dark) .hover\:bg-primary:hover {
+  background-color: #2D3FE7 !important;
+  border-color: #2D3FE7 !important;
+}
+
+html:not(.dark) .hover\:bg-primary:hover * {
+  color: #FFFFFF !important;
+}
+
+/* Interactive Forms overlays */
+html:not(.dark) input,
+html:not(.dark) select,
+html:not(.dark) textarea {
+  background-color: #F3F4F6 !important;
+  color: #0F0F0F !important;
+  border-color: #000000 !important;
+}
+
+html:not(.dark) input::placeholder,
+html:not(.dark) textarea::placeholder {
+  color: #6B7280 !important;
+}
+
+/* Custom light mode scrollbar layout */
+html:not(.dark) ::-webkit-scrollbar-track {
+  background: #F3F4F6 !important;
+}
+
+html:not(.dark) ::-webkit-scrollbar-thumb {
+  background: #2D3FE7 !important;
+  border: 2px solid #F3F4F6 !important;
+}
+
+html:not(.dark) ::-webkit-scrollbar-thumb:hover {
+  background: #000000 !important;
+}
+

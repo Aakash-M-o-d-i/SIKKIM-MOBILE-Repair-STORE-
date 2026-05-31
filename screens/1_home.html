@@ -1,0 +1,318 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>REPARO | High-Performance Tech Restoration</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&amp;family=Inter:wght@400;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#2D3FE7",
+                        "secondary-fixed": "#D4FF00",
+                        "on-secondary-fixed": "#000000",
+                        "background": "#2D3FE7",
+                        "on-background": "#FFFFFF",
+                        "surface": "#131313",
+                        "on-surface": "#FFFFFF",
+                        "surface-container-lowest": "#000000",
+                        "outline": "#D4FF00"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0px",
+                        "lg": "0px",
+                        "xl": "0px",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "section-padding": "120px",
+                        "margin-mobile": "20px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Montserrat"],
+                        "display-2xl": ["Montserrat"],
+                        "headline-lg": ["Montserrat"],
+                        "label-bold": ["Montserrat"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["72px", {"lineHeight": "72px", "letterSpacing": "-0.03em", "fontWeight": "800"}],
+                        "display-2xl": ["120px", {"lineHeight": "110px", "letterSpacing": "-0.05em", "fontWeight": "900"}],
+                        "headline-lg": ["48px", {"lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-bold": ["14px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .heavy-border {
+            border: 4px solid #D4FF00;
+        }
+        .text-neon {
+            color: #D4FF00;
+        }
+        .bg-neon {
+            background-color: #D4FF00;
+        }
+        .slant-cut {
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+        }
+        .brutal-shadow {
+            box-shadow: 8px 8px 0px 0px #000000;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md overflow-x-hidden">
+<!-- TopNavBar from COMPONENTS_14 -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 bg-background border-b-4 border-secondary-fixed flat no shadows">
+<div class="font-display-lg text-[32px] md:text-display-lg text-secondary-fixed tracking-tighter uppercase">REPARO</div>
+<div class="hidden lg:flex gap-8 items-center font-label-bold text-label-bold">
+<a class="text-secondary-fixed border-b-2 border-secondary-fixed uppercase" href="#">Services</a>
+<a class="text-white hover:bg-secondary-fixed hover:text-black transition-all uppercase px-2 py-1" href="#">Pricing</a>
+<a class="text-white hover:bg-secondary-fixed hover:text-black transition-all uppercase px-2 py-1" href="#">Warranty</a>
+<a class="text-white hover:bg-secondary-fixed hover:text-black transition-all uppercase px-2 py-1" href="#">Location</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="font-label-bold bg-secondary-fixed text-black px-6 py-2 border-2 border-black active:translate-y-1 transition-all uppercase font-bold">
+                BOOK REPAIR
+            </button>
+</div>
+</nav>
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center pt-24 bg-primary overflow-hidden">
+<div class="absolute right-[-10%] top-1/2 -translate-y-1/2 opacity-20 select-none pointer-events-none">
+<span class="font-display-2xl text-white block">REPAIR</span>
+<span class="font-display-2xl text-secondary-fixed block">EXPERTS</span>
+</div>
+<div class="relative z-10 px-margin-desktop w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+<div class="max-w-3xl">
+<p class="font-label-bold text-secondary-fixed mb-4 uppercase tracking-[0.3em]">Aurelia Tech Precision</p>
+<h1 class="font-display-2xl text-[60px] md:text-display-2xl leading-[0.9] mb-8 uppercase italic">
+                    HARDWARE <br>
+<span class="text-secondary-fixed">RESTORATION</span>
+</h1>
+<p class="text-xl mb-10 max-w-lg font-bold leading-tight border-l-4 border-secondary-fixed pl-6">
+                    WE DON'T JUST FIX DEVICES. WE ENGINEER DURABILITY. HIGH-CONTRAST SOLUTIONS FOR THE MODERN TECH PROFESSIONAL.
+                </p>
+<div class="flex flex-wrap gap-4">
+<button class="bg-secondary-fixed text-black px-10 py-5 font-black text-xl heavy-border border-black hover:translate-x-1 hover:-translate-y-1 transition-all flex items-center gap-3">
+                        START REPAIR <span class="material-symbols-outlined">bolt</span>
+</button>
+<button class="border-4 border-white text-white px-10 py-5 font-black text-xl hover:bg-white hover:text-black transition-all">
+                        VIEW PRICING
+                    </button>
+</div>
+</div>
+<div class="relative hidden lg:block">
+<div class="heavy-border bg-black p-4 brutal-shadow">
+<img alt="Repair Hero" class="w-full object-cover grayscale contrast-125" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiwAW_QokmTl-Dbno1IE0Zt_0CSiCuXiyas7Sl5n99m6WmgMey6xoKtEj6_Q99nd2j_G_oy6TAUBLkEIEcz_Ea601no-H8zrLe0hAr58iCBiyeqmRED-HI4ISX5Bm34DPoEm_riAimPNYphmAiyblwgKWz1BR7EAvWhSgbWsWQCviYLSJljH8ZcWaP87aSMqFz9m2OcOqPuXm20tdntdhcRvWOyRDiUqlDQsrdY6sSuTrIi_HZmoTqN9u_P8o-vNktvrOK6vQNAwc">
+</div>
+</div>
+</div>
+</section>
+<!-- Marquee Banner -->
+<div class="bg-secondary-fixed py-4 border-y-4 border-black overflow-hidden whitespace-nowrap">
+<div class="flex animate-marquee font-display-lg text-black text-4xl uppercase gap-12 font-black italic">
+<span>iPhone Repair • Laptop Restoration • Data Recovery • Board Microsoldering • Screen Replacement • </span>
+<span>iPhone Repair • Laptop Restoration • Data Recovery • Board Microsoldering • Screen Replacement • </span>
+</div>
+</div>
+<!-- Info Grid -->
+<section class="bg-black py-section-padding px-margin-desktop">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-0 border-4 border-secondary-fixed">
+<div class="p-12 border-b-4 md:border-b-0 md:border-r-4 border-secondary-fixed group hover:bg-secondary-fixed transition-colors">
+<span class="font-display-lg text-secondary-fixed group-hover:text-black opacity-30 block mb-4 italic">01</span>
+<h3 class="font-headline-lg text-white group-hover:text-black mb-4 uppercase italic">ELITE SQUAD</h3>
+<p class="text-white group-hover:text-black font-bold uppercase leading-snug">Expert technicians trained in high-magnification hardware restoration.</p>
+</div>
+<div class="p-12 border-b-4 md:border-b-0 md:border-r-4 border-secondary-fixed bg-secondary-fixed">
+<span class="font-display-lg text-black opacity-30 block mb-4 italic">02</span>
+<h3 class="font-headline-lg text-black mb-4 uppercase italic">FAST TRACK</h3>
+<p class="text-black font-bold uppercase leading-snug">Priority turnaround times for essential mission-critical devices.</p>
+</div>
+<div class="p-12 group hover:bg-secondary-fixed transition-colors">
+<span class="font-display-lg text-secondary-fixed group-hover:text-black opacity-30 block mb-4 italic">03</span>
+<h3 class="font-headline-lg text-white group-hover:text-black mb-4 uppercase italic">ENCRYPTED</h3>
+<p class="text-white group-hover:text-black font-bold uppercase leading-snug">Zero-compromise data security and hardware handling protocols.</p>
+</div>
+</div>
+</section>
+<!-- About Section -->
+<section class="bg-white text-black py-section-padding px-margin-desktop grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<div class="relative order-2 lg:order-1">
+<div class="heavy-border border-black relative z-10 brutal-shadow">
+<img alt="Technician" class="w-full aspect-[4/5] object-cover contrast-150" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9YIx3KwYnT4H97-16ElMDnptNAd9FWQ2Hs3itjueeC7My7_gxxF1JRY4mj-HI4hK6bsrfR0wZqjYrEXDuxv-XwDIAuOIFw38MFTZn0vj6gGkB8XqFzp2QIHPDO2SMuP9sUrq3UgLEGyAMZStfsRNXetMjq_LihYBtXDTJwY7yIWFGsnQ515SqJ-b94D7tbxfqHZjjPeqITt2_pRLW4CUd3grYL9VLDJxUSPeHwz76hYk-oy8ypG9JT1tf_NRvPbN3p1Z3pVSIu68">
+</div>
+<div class="absolute -bottom-8 -right-8 bg-black text-secondary-fixed p-8 border-4 border-secondary-fixed z-20 brutal-shadow">
+<div class="text-6xl font-black italic">25+</div>
+<div class="text-sm font-black uppercase">Years of Grit</div>
+</div>
+</div>
+<div class="order-1 lg:order-2">
+<h2 class="font-display-lg text-black mb-8 italic uppercase leading-none">QUALITY IS OUR <span class="bg-black text-secondary-fixed px-4">ONLY</span> METRIC</h2>
+<p class="text-2xl font-bold mb-10 leading-tight">We operate at the intersection of raw power and digital finesse. For over two decades, REPARO has defined the standard for professional tech maintenance.</p>
+<div class="space-y-8 mb-12">
+<div class="flex items-center gap-6 p-6 border-4 border-black hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined text-4xl">payments</span>
+<div>
+<h4 class="font-black text-xl uppercase italic">Aggressive Pricing</h4>
+<p class="font-bold opacity-70">Top-tier service without the corporate markup.</p>
+</div>
+</div>
+<div class="flex items-center gap-6 p-6 border-4 border-black hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined text-4xl">handshake</span>
+<div>
+<h4 class="font-black text-xl uppercase italic">Absolute Trust</h4>
+<p class="font-bold opacity-70">A legacy built on hardware ruggedness.</p>
+</div>
+</div>
+</div>
+<button class="bg-black text-secondary-fixed px-12 py-6 font-black text-xl border-4 border-black hover:bg-primary hover:border-primary transition-all uppercase flex items-center gap-4 group">
+                DISCOVER OUR EDGE <span class="material-symbols-outlined group-hover:translate-x-2 transition-transform">arrow_forward</span>
+</button>
+</div>
+</section>
+<!-- Stats Bar -->
+<section class="bg-primary py-20 border-y-8 border-black">
+<div class="px-margin-desktop grid grid-cols-2 lg:grid-cols-4 gap-12">
+<div class="text-center">
+<div class="text-secondary-fixed font-display-2xl text-[80px] italic">1.2K</div>
+<div class="font-black text-white uppercase tracking-widest text-lg mt-[-20px]">DEPLOYMENTS</div>
+</div>
+<div class="text-center">
+<div class="text-secondary-fixed font-display-2xl text-[80px] italic">1.5K</div>
+<div class="font-black text-white uppercase tracking-widest text-lg mt-[-20px]">CLIENTS</div>
+</div>
+<div class="text-center">
+<div class="text-secondary-fixed font-display-2xl text-[80px] italic">400</div>
+<div class="font-black text-white uppercase tracking-widest text-lg mt-[-20px]">EXPERTS</div>
+</div>
+<div class="text-center">
+<div class="text-secondary-fixed font-display-2xl text-[80px] italic">50</div>
+<div class="font-black text-white uppercase tracking-widest text-lg mt-[-20px]">AWARDS</div>
+</div>
+</div>
+</section>
+<!-- Services Grid -->
+<section class="bg-black py-section-padding px-margin-desktop">
+<div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
+<div>
+<h2 class="font-display-lg text-white italic uppercase leading-none">CORE <br><span class="text-secondary-fixed italic">CAPABILITIES</span></h2>
+</div>
+<p class="text-xl font-bold text-white/60 max-w-md uppercase text-right">WE ENGINEER SOLUTIONS FOR THE DEVICES THAT POWER YOUR WORLD.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Tablet Repair -->
+<div class="group border-4 border-white hover:border-secondary-fixed transition-all bg-surface">
+<div class="h-80 overflow-hidden relative border-b-4 border-white group-hover:border-secondary-fixed">
+<img alt="Tablet Repair" class="w-full h-full object-cover grayscale contrast-125 group-hover:grayscale-0 transition-all duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-tMeryHt5GTrX4n90KfQObZrmQVphsBij1BqryxMnXA7MiK4UfuxaLj1pcrzxIk6-xv7tb2e-KLyUSB2RW3kFvt_PLAwJNMNM_FcM5MHGbBOmlRxwkAR2W4M1dXAcYetBJ8dBzM_T7Y8ruMNTDqxGFd5TI5sdr773BURdTJDWXHKxt572Tqx5Tx-5qwWPrvvu1O2Ue0B7PWA-KRhyhzQ0prg8kJx5hz0pe-nviwvNqAugXRHZCAqT__hFSby8d0rfFxoV-M3GN2c">
+<div class="absolute top-4 left-4 bg-secondary-fixed text-black px-4 py-1 font-black uppercase text-xs">UNIT: 01</div>
+</div>
+<div class="p-10">
+<h3 class="font-headline-lg text-white mb-6 uppercase italic group-hover:text-secondary-fixed transition-colors">TABLET &amp; IPAD</h3>
+<p class="font-bold text-white/70 mb-8 uppercase leading-tight">PRECISION DIAGNOSTICS AND HARDWARE OVERHAUL FOR ALL TABLET ECOSYSTEMS.</p>
+<button class="w-full border-2 border-white py-4 font-black uppercase group-hover:bg-secondary-fixed group-hover:text-black group-hover:border-secondary-fixed transition-all flex items-center justify-center gap-2">
+                        DETAILS <span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+<!-- Smart Phone Repair -->
+<div class="group border-4 border-white hover:border-secondary-fixed transition-all bg-surface">
+<div class="h-80 overflow-hidden relative border-b-4 border-white group-hover:border-secondary-fixed">
+<img alt="Phone Repair" class="w-full h-full object-cover grayscale contrast-125 group-hover:grayscale-0 transition-all duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjWFcbzf34X6nJLVFlbfOCfW5bKfBRwggWdH-17SauojThVZdw_GmhwOIKG-kgkAr5Amlf7aICzHF5W1sVEzwpA9ZgdiM0bXqD96c2cTSnmrsFNA8-ovihYsEZqq63OnQBEOOMOAeGCljceYpBNRcUNrC-1r-N48VWXS-FSKrH7EozAIaXm_fMpOehw8dj444x8ZLRuYc71vMCCwp-e6E9o5cQotThV-azA6ELTkYb1FLy1hDvyvku4qsKAV9SCUEmB1XR8anwAQA">
+<div class="absolute top-4 left-4 bg-secondary-fixed text-black px-4 py-1 font-black uppercase text-xs">UNIT: 02</div>
+</div>
+<div class="p-10">
+<h3 class="font-headline-lg text-white mb-6 uppercase italic group-hover:text-secondary-fixed transition-colors">SMART PHONE</h3>
+<p class="font-bold text-white/70 mb-8 uppercase leading-tight">ADVANCED MICROSOLDERING AND COMPONENT-LEVEL RESTORATION SERVICES.</p>
+<button class="w-full border-2 border-white py-4 font-black uppercase group-hover:bg-secondary-fixed group-hover:text-black group-hover:border-secondary-fixed transition-all flex items-center justify-center gap-2">
+                        DETAILS <span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+<!-- Gadget Repair -->
+<div class="group border-4 border-white hover:border-secondary-fixed transition-all bg-surface">
+<div class="h-80 overflow-hidden relative border-b-4 border-white group-hover:border-secondary-fixed">
+<img alt="Gadget Repair" class="w-full h-full object-cover grayscale contrast-125 group-hover:grayscale-0 transition-all duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHCIDr7_iMbAMcuMYa6NDWMReAoYJPDvL0OpLUiw2-125N0Fdf9zXb2sNXCcUXO2n2w1eA_tnnNUj_AUa5x3Tk_B3hYUURFNtMOEG5doR1nGvUlF65rU9S5d7fzrC0NBwoYMlBZO5pHHP0c15B7QXTWorNg6JmHHfyv13Fa8i8o5_ehu1C7aitCaOBUAbG3JdDrqa5HINEbBrlcj4AlUwkgTgmiedhtmdf_MHfaDZG2Oe-su0R0x4OGcg17775AZThCVQa_5-rUZk">
+<div class="absolute top-4 left-4 bg-secondary-fixed text-black px-4 py-1 font-black uppercase text-xs">UNIT: 03</div>
+</div>
+<div class="p-10">
+<h3 class="font-headline-lg text-white mb-6 uppercase italic group-hover:text-secondary-fixed transition-colors">DRONE &amp; TECH</h3>
+<p class="font-bold text-white/70 mb-8 uppercase leading-tight">SYSTEMS-LEVEL MAINTENANCE FOR HIGH-END WEARABLES AND UAV HARDWARE.</p>
+<button class="w-full border-2 border-white py-4 font-black uppercase group-hover:bg-secondary-fixed group-hover:text-black group-hover:border-secondary-fixed transition-all flex items-center justify-center gap-2">
+                        DETAILS <span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer from COMPONENTS_14 -->
+<footer class="w-full bg-surface-container-lowest border-t-4 border-secondary-fixed">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter px-margin-mobile md:px-margin-desktop py-section-padding">
+<div class="flex flex-col justify-between items-start gap-8">
+<div class="font-display-2xl text-[60px] md:text-display-2xl text-secondary-fixed leading-none uppercase italic font-black">REPARO</div>
+<div class="font-body-md text-white/50 text-xl uppercase font-bold max-w-sm">
+                    PRECISION HARDWARE RESTORATION FOR THE MODERN PROFESSIONAL.
+                </div>
+<p class="text-white font-body-md">© 2024 REPARO TECH. ALL RIGHTS RESERVED.</p>
+</div>
+<div class="grid grid-cols-2 gap-12 items-end">
+<div class="space-y-6">
+<h4 class="text-secondary-fixed font-black uppercase italic text-2xl">Navigation</h4>
+<ul class="space-y-4 font-body-md text-on-surface">
+<li><a class="hover:text-secondary-fixed transition-colors uppercase font-bold" href="#">Terms of Service</a></li>
+<li><a class="hover:text-secondary-fixed transition-colors uppercase font-bold" href="#">Privacy Policy</a></li>
+<li><a class="hover:text-secondary-fixed transition-colors uppercase font-bold" href="#">Contact Support</a></li>
+<li><a class="text-secondary-fixed font-bold underline uppercase" href="#">Repair Status</a></li>
+</ul>
+</div>
+<div class="flex flex-col gap-6 items-start md:items-end">
+<div class="flex gap-4">
+<div class="w-12 h-12 heavy-border border-white flex items-center justify-center hover:bg-secondary-fixed hover:border-secondary-fixed hover:text-black transition-all">
+<span class="material-symbols-outlined">public</span>
+</div>
+<div class="w-12 h-12 heavy-border border-white flex items-center justify-center hover:bg-secondary-fixed hover:border-secondary-fixed hover:text-black transition-all">
+<span class="material-symbols-outlined">share</span>
+</div>
+</div>
+<button class="bg-secondary-fixed text-black font-black uppercase px-8 py-4 border-4 border-black hover:bg-white transition-all">
+                        NEWSLETTER
+                    </button>
+</div>
+</div>
+</div>
+</footer>
+<style>
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            display: flex;
+            width: fit-content;
+            animation: marquee 20s linear infinite;
+        }
+    </style>
+<script>
+        // Simple micro-interaction for navbar background on scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                header.classList.add('bg-black/95', 'shadow-2xl');
+                header.classList.remove('bg-background');
+            } else {
+                header.classList.remove('bg-black/95', 'shadow-2xl');
+                header.classList.add('bg-background');
+            }
+        });
+    </script>
+</body></html>

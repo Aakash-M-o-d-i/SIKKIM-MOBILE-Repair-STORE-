@@ -1,0 +1,333 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>REPARO | High-Voltage Tech Shop</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-container": "#cfd0d0",
+                        "surface-container": "#201f1f",
+                        "inverse-on-surface": "#313030",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "tertiary-fixed": "#e2e2e2",
+                        "surface-bright": "#3a3939",
+                        "secondary-container": "#caf300",
+                        "tertiary": "#c6c6c7",
+                        "error-container": "#93000a",
+                        "on-primary-fixed": "#000866",
+                        "on-error-container": "#ffdad6",
+                        "surface-variant": "#353534",
+                        "surface-container-highest": "#353534",
+                        "secondary": "#ffffff",
+                        "on-secondary": "#2a3400",
+                        "primary-fixed": "#dfe0ff",
+                        "secondary-fixed-dim": "#b0d500",
+                        "surface-tint": "#bdc2ff",
+                        "on-primary-container": "#c8ccff",
+                        "on-error": "#690005",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-surface-variant": "#c5c5d9",
+                        "outline": "#8f8fa2",
+                        "on-secondary-container": "#596c00",
+                        "surface-container-low": "#1c1b1b",
+                        "error": "#ffb4ab",
+                        "surface-dim": "#131313",
+                        "secondary-fixed": "#caf300",
+                        "on-background": "#e5e2e1",
+                        "surface": "#131313",
+                        "primary-fixed-dim": "#bdc2ff",
+                        "on-secondary-fixed-variant": "#3e4c00",
+                        "on-surface": "#e5e2e1",
+                        "on-secondary-fixed": "#171e00",
+                        "surface-container-high": "#2a2a2a",
+                        "tertiary-container": "#575959",
+                        "background": "#131313",
+                        "inverse-primary": "#3546ed",
+                        "primary": "#bdc2ff",
+                        "inverse-surface": "#e5e2e1",
+                        "on-primary": "#0012a0",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "outline-variant": "#454656",
+                        "on-tertiary": "#2f3131",
+                        "on-primary-fixed-variant": "#0e24d6",
+                        "primary-container": "#2d3fe7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0px",
+                        "lg": "0px",
+                        "xl": "0px",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "section-padding": "120px",
+                        "base": "4px",
+                        "margin-mobile": "20px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Montserrat"],
+                        "label-bold": ["Montserrat"],
+                        "body-lg": ["Montserrat"],
+                        "display-2xl": ["Montserrat"],
+                        "headline-lg": ["Montserrat"],
+                        "display-lg": ["Montserrat"],
+                        "body-md": ["Montserrat"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["32px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-bold": ["14px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "500"}],
+                        "display-2xl": ["120px", {"lineHeight": "110px", "letterSpacing": "-0.05em", "fontWeight": "900"}],
+                        "headline-lg": ["48px", {"lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "display-lg": ["72px", {"lineHeight": "72px", "letterSpacing": "-0.05em", "fontWeight": "800"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .tracking-tight-custom { letter-spacing: -0.04em; }
+        .aurelia-border { border: 4px solid white; }
+    </style>
+</head>
+<body class="bg-background text-on-background selection:bg-secondary-fixed selection:text-on-secondary-fixed font-body-md tracking-tight-custom">
+<!-- TopNavBar ({{DATA:COMPONENTS:COMPONENTS_14}}) -->
+<header class="fixed top-0 w-full z-50 bg-background flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 border-b-4 border-secondary-fixed flat no shadows">
+<div class="font-display-lg text-display-lg text-secondary-fixed tracking-tighter">REPARO</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="font-label-bold text-label-bold text-on-background hover:bg-secondary-fixed hover:text-on-secondary-fixed transition-colors duration-200 px-2 py-1" href="#">Services</a>
+<a class="font-label-bold text-label-bold text-on-background hover:bg-secondary-fixed hover:text-on-secondary-fixed transition-colors duration-200 px-2 py-1" href="#">Pricing</a>
+<a class="font-label-bold text-label-bold text-on-background hover:bg-secondary-fixed hover:text-on-secondary-fixed transition-colors duration-200 px-2 py-1" href="#">Warranty</a>
+<a class="font-label-bold text-label-bold text-on-background hover:bg-secondary-fixed hover:text-on-secondary-fixed transition-colors duration-200 px-2 py-1" href="#">Location</a>
+</nav>
+<div class="flex items-center gap-6">
+<button class="material-symbols-outlined text-secondary-fixed hover:bg-secondary-fixed hover:text-on-secondary-fixed p-1 transition-colors" data-icon="search">search</button>
+<button class="bg-primary-container text-white px-6 py-2 font-label-bold hover:bg-secondary-fixed hover:text-on-secondary-fixed active:translate-y-1 transition-all">
+            BOOK REPAIR
+        </button>
+</div>
+</header>
+<main class="pt-24">
+<!-- Hero Seasonal Offer -->
+<section class="px-margin-desktop py-12">
+<div class="relative overflow-hidden aurelia-border bg-primary-container h-[500px] flex items-center group">
+<div class="absolute inset-0 z-0">
+<img alt="Hero Tech" class="w-full h-full object-cover opacity-50 group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLQ0cvGZnKhmbecVL_3bFzAXOZJOUFfy-W8PICiK2apwQMYNMXliu6pYA2awU4kSSp-qHYSUBp1YF_i9UxoVRQYJVnaGEVlqSonoY12-fvzxPxHhUJe-TajZHFpyoSeGzV0mMYMJMFmYNNWoZXwYPs86uTZPv4TaZiLmQsg3zN6HfQYE459Vqf7f7irVK_rRfimefUKsAdrLGwPKErfXNwRkVVN4SR6iVhX1utANjwLpzhX8mVTAPEBdHBvUs_uc0cXcaUCf_vgH4">
+<div class="absolute inset-0 bg-gradient-to-r from-primary-container via-primary-container/40 to-transparent"></div>
+</div>
+<div class="relative z-10 px-margin-desktop max-w-2xl">
+<span class="inline-block bg-secondary-fixed text-on-secondary-fixed font-label-bold text-label-bold px-4 py-1 mb-6 uppercase">Seasonal Upgrade Event</span>
+<h1 class="font-display-lg text-display-lg text-white mb-6 uppercase italic">New Tech. <br><span class="text-secondary-fixed">Old Precision.</span></h1>
+<p class="font-body-lg text-body-lg text-on-tertiary-container mb-8 max-w-lg">Technical excellence in every component. Shop the curated collection of certified hardware.</p>
+<div class="flex gap-4">
+<button class="bg-secondary-fixed text-on-secondary-fixed px-8 py-4 font-label-bold hover:bg-white hover:text-primary-container active:translate-y-1 transition-all flex items-center gap-2">
+                        EXPLORE CATALOG
+                        <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Category Grid -->
+<section class="px-margin-desktop py-12">
+<div class="flex flex-col md:flex-row justify-between items-end mb-12">
+<div>
+<h2 class="font-display-lg text-headline-lg text-on-surface uppercase italic">Shop by Category</h2>
+<div class="h-1 w-24 bg-secondary-fixed mt-2"></div>
+</div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-gutter">
+<!-- Mobiles -->
+<div class="group cursor-pointer">
+<div class="aspect-square bg-surface-container-highest aurelia-border overflow-hidden mb-4 flex items-center justify-center p-8 group-hover:bg-primary-container transition-all">
+<img alt="Mobiles" class="max-w-full h-auto object-contain group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfKVfZL-HTnmSbxEFFtXm7_9yE12T92JeeYhNo830tqAkEVuRpSOufKXW8sIjV0jDP_DEYApXCoZI1PUh6PUv16A0n9DEDUAR76GUWh-cIZIEXu64OVi68BAZDgACsKeFicuh93tOwNFDmXeSsD-3WRQ6p24zom_7B-RjVl8AOR-8XUOVHpPHL9LAs90HnyP6mqDjhvpf23Zol8n0HQKlb4cRK13AGP_T4Ii50mnMu3ZBc3RY5ASHdjPuLCPLUm0IksqBDrAqjqkU">
+</div>
+<h3 class="font-label-bold text-center uppercase tracking-widest group-hover:text-secondary-fixed">Mobiles</h3>
+</div>
+<!-- Chargers -->
+<div class="group cursor-pointer">
+<div class="aspect-square bg-surface-container-highest aurelia-border overflow-hidden mb-4 flex items-center justify-center p-8 group-hover:bg-primary-container transition-all">
+<img alt="Chargers" class="max-w-full h-auto object-contain group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNSRRl1MwE4DeL2JlV1nhMRSBf4OWM2E1qyR6jL22C1IjxlyIB7bT_skDSGWh6eC-WdlizB1AchsIVYgrUI4lfjnTkGDcr3v9gALAlvTXp-wzxNVx5n_LEbJUsoLCzUC0S5tE9aeJltS8AlgkEEOekURKok-LyTckuL3D69zhqPbaUNt5B4eYpiMBsTsfqDW9D3ZhgLt0Pm9GsIb4JnoxckYRTmImjCOnB1Hipy9DcwDlF7qkHafwHMmk7L71lJ3GX2QxC34PGjKg">
+</div>
+<h3 class="font-label-bold text-center uppercase tracking-widest group-hover:text-secondary-fixed">Chargers</h3>
+</div>
+<!-- Audio -->
+<div class="group cursor-pointer">
+<div class="aspect-square bg-surface-container-highest aurelia-border overflow-hidden mb-4 flex items-center justify-center p-8 group-hover:bg-primary-container transition-all">
+<img alt="Audio" class="max-w-full h-auto object-contain group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGxBT5qYEybZPBx-sGkvzsX8wcDV-mTYCNQQBEJAJ1bnVDgxHVqfIhKF2b8JIGSd3H5ohXZxsHNb2gctwVHm3thjKgxvSxzUy7RbFe5gD-3v5En__CJNVJxt4k2nSxncUzYnMrSEpsTUY1hyh2kAK2zThDyE8SwiJPErEgWnEKYEgJhvAnBRtHUhp2pZdBJ2XruqfHhuNd5C-eoMBwQXjJom3W2XSY1wB6MMpaK6shpNpwSD6-w8lQW1VbBpr_olmhfYttN_VLUKk">
+</div>
+<h3 class="font-label-bold text-center uppercase tracking-widest group-hover:text-secondary-fixed">Audio</h3>
+</div>
+<!-- Protection -->
+<div class="group cursor-pointer">
+<div class="aspect-square bg-surface-container-highest aurelia-border overflow-hidden mb-4 flex items-center justify-center p-8 group-hover:bg-primary-container transition-all">
+<img alt="Protection" class="max-w-full h-auto object-contain group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPGitkdWDeJb2beL-EAzm1UGIKH6iZIRf9x-pQp7P4Ypp0jT9mL-2C8zKqnxZS-MU4hBftdlvtrk_GXAw0duSZ9ivDEdXP0dLdwY2UG5LHElWVpTK0DmVSKR_zwtwcAEAHq7VEquhrLzp3znE46OaCLZNoL8_HOSvUs8nOntfYfzr_HBPDOKrx5K10RwgIWpuw69jCFwIzcmRpegXYCmGgYPCDp01xI5sIQH0Lya5jV-srS1uQ5AJ77N7ZiamI14Q8dlr713t3rPk">
+</div>
+<h3 class="font-label-bold text-center uppercase tracking-widest group-hover:text-secondary-fixed">Protection</h3>
+</div>
+</div>
+</section>
+<!-- Featured Carousel (Mobiles) -->
+<section class="bg-surface-container-low py-12 overflow-hidden">
+<div class="px-margin-desktop mb-8 flex justify-between items-center">
+<h2 class="font-display-lg text-headline-lg text-on-surface uppercase italic">New &amp; Certified</h2>
+<div class="flex gap-2">
+<button class="p-4 bg-background border-2 border-secondary-fixed text-secondary-fixed hover:bg-secondary-fixed hover:text-on-secondary-fixed transition-colors">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="p-4 bg-background border-2 border-secondary-fixed text-secondary-fixed hover:bg-secondary-fixed hover:text-on-secondary-fixed transition-colors">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="flex gap-gutter px-margin-desktop overflow-x-auto hide-scrollbar snap-x">
+<!-- Product Card 1 -->
+<div class="min-w-[320px] snap-start bg-background aurelia-border relative group overflow-hidden">
+<div class="h-64 bg-surface-container-high flex items-center justify-center p-8">
+<span class="absolute top-4 left-4 bg-primary-container text-white text-[10px] font-label-bold px-3 py-1 uppercase z-10">NEW</span>
+<img alt="S24 Ultra" class="h-full object-contain group-hover:scale-105 transition-transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiKuJECt_7i8G8vXLNlSZ2R071gg-iIVr6xTVPHVFdBe_rd0tJay5Gw8r9T9tZlJdXTrZ4Q3r5H92A4i1NCkef-UEeEHRMDfzITyY4zwRPAKAKgNg-Xhgk7FzVuUpKVFshP5Dz5MlsA6x7ihW0tYCxPt8GW4rquQQ4NXzEowvq-rnpn_J3TAfFNSvd0YklCmMpro27OeKRXYOfrJ7aVp7sVHOLwIOqW_PSXpFivo7TRn_DqENFl7orJ_PnwOzeAAxFT1GtwjCqxTo">
+</div>
+<div class="p-6">
+<h4 class="font-label-bold text-lg uppercase mb-4">Flagship S24 Ultra</h4>
+<div class="flex justify-between items-center mb-6">
+<span class="bg-secondary-fixed text-on-secondary-fixed px-3 py-1 font-display-lg text-2xl italic font-black">$1,199.00</span>
+</div>
+<button class="w-full py-4 border-4 border-secondary-fixed text-secondary-fixed font-label-bold uppercase hover:bg-secondary-fixed hover:text-on-secondary-fixed transition-all">Add to Cart</button>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="min-w-[320px] snap-start bg-background aurelia-border relative group overflow-hidden">
+<div class="h-64 bg-surface-container-high flex items-center justify-center p-8">
+<span class="absolute top-4 left-4 bg-tertiary-container text-white text-[10px] font-label-bold px-3 py-1 uppercase z-10">CERTIFIED</span>
+<img alt="iPhone 15" class="h-full object-contain group-hover:scale-105 transition-transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_9Nv7JgdIj1yTmtfgSfH27lu5lAIvkY16lPgsKnmlqwfswWEs2G-xTZNuuZTrajtjDWb5nZbJDduN1EsWooVMdHUgkZz7uxaTnzUyh4znsD8TEs2RDCtYFlRnBcJPlezkBP_h7RMK63Q6bASbpKO6s0lqCtcJnWjInLFmfEvJ1dcZXqXoY3PGtkL9Uxh1jtyriKnzQdfDfG2uO7iLwpLql3t7gIn--JrTq9gbZl7iSGSgynSWT-z7lJXFn4IgY7GdwriUvxHeffM">
+</div>
+<div class="p-6">
+<h4 class="font-label-bold text-lg uppercase mb-4">Phone 15 Pro (Used)</h4>
+<div class="flex justify-between items-center mb-6">
+<span class="bg-secondary-fixed text-on-secondary-fixed px-3 py-1 font-display-lg text-2xl italic font-black">$849.00</span>
+</div>
+<button class="w-full py-4 border-4 border-secondary-fixed text-secondary-fixed font-label-bold uppercase hover:bg-secondary-fixed hover:text-on-secondary-fixed transition-all">Add to Cart</button>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="min-w-[320px] snap-start bg-background aurelia-border relative group overflow-hidden">
+<div class="h-64 bg-surface-container-high flex items-center justify-center p-8">
+<span class="absolute top-4 left-4 bg-primary-container text-white text-[10px] font-label-bold px-3 py-1 uppercase z-10">NEW</span>
+<img alt="Z Flip 5" class="h-full object-contain group-hover:scale-105 transition-transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEdx4ygg1hxLuY1RJGKdGgt3f9Txh2zk2Z6sakSnsH7nAU7pUO_jrzfZPDzKlIIdoWlylutk4t37QX3ktEISs054yLstGHXUPeHuCTEoYEMz28qpkIaBL3uJlofK235KYEnS-j61R5FgDNsKnaSSzZqL9uXtZod074pMu6TvTHZzP0RbbaVnBBluF6aht5ie4LonIa-S-Fe8RjfvB1ZrdQ9jYiLS6I_qVPMSINBBml_hPXdv7nNqwEQQYmHEfrqbab5wnm5RrWdb8">
+</div>
+<div class="p-6">
+<h4 class="font-label-bold text-lg uppercase mb-4">Galaxy Z Flip 5</h4>
+<div class="flex justify-between items-center mb-6">
+<span class="bg-secondary-fixed text-on-secondary-fixed px-3 py-1 font-display-lg text-2xl italic font-black">$999.00</span>
+</div>
+<button class="w-full py-4 border-4 border-secondary-fixed text-secondary-fixed font-label-bold uppercase hover:bg-secondary-fixed hover:text-on-secondary-fixed transition-all">Add to Cart</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Accessories Bento Grid -->
+<section class="px-margin-desktop py-24">
+<h2 class="font-display-lg text-headline-lg text-on-surface mb-12 uppercase italic">Essential Accessories</h2>
+<div class="grid grid-cols-1 md:grid-cols-12 grid-rows-2 gap- gutter h-auto md:h-[600px]">
+<!-- Big Card: Audio -->
+<div class="md:col-span-6 md:row-span-2 group relative overflow-hidden aurelia-border bg-primary-container p-10 flex flex-col justify-between">
+<div class="z-10">
+<h3 class="font-display-lg text-headline-lg text-white mb-4 uppercase italic">Premium Audio</h3>
+<p class="font-body-lg text-on-tertiary-container max-w-xs mb-8">High-fidelity curation.</p>
+<a class="bg-secondary-fixed text-on-secondary-fixed px-6 py-2 font-label-bold inline-flex items-center gap-2 group-hover:gap-4 transition-all uppercase" href="#">
+                        Shop Audio <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+<img alt="Audio Headset" class="absolute -bottom-10 -right-10 w-3/4 object-contain group-hover:scale-110 transition-transform duration-500 opacity-80" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZcOj1KxWhAzznR2D7z2HfiGUr5oHeNgCW5C3Q9RMJAYAlFpS1sI0oj9lL_qQ__F8caKfGICIU4UhbazGNp83LQe7C3O5w4GEa7D2Au-ypQg3hY8UM89_mJBBhmlOL8AHOrACnNzsT_bsqCGEQOf70_MCnhY2ai9oFXPM6o9ml9gCXTgyQUH3O8oMHR8PT2z4uJ1G_e0slo1N58CuY_YqYXPo0k4lqdzUpLf1OC9BZf11nkeTKHfU_gwryevAjx-h8GkokZpS_dqA">
+</div>
+<!-- Top Small Card: Charging -->
+<div class="md:col-span-6 md:row-span-1 group relative overflow-hidden bg-surface-container aurelia-border p-8 flex items-center">
+<div class="z-10 w-1/2">
+<h3 class="font-label-bold text-2xl mb-4 uppercase italic">Super Chargers</h3>
+<a class="text-secondary-fixed font-label-bold uppercase border-b-2 border-secondary-fixed" href="#">View All</a>
+</div>
+<div class="absolute right-0 top-0 h-full w-1/2 overflow-hidden border-l-4 border-white">
+<img alt="Charger" class="h-full w-full object-cover opacity-60 group-hover:scale-110 transition-transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBs-si4FteTtr3V-2tNXW_y29Qa91j_1WCujL5clhYTwfJITDkmRA-bJ7cmlJOeAGQreATi2OXZL0Dnw7BfjvNS5RWP4fjjLWCNF2blOv3dnncz4pRfFEgQ3L98THh1kmke_dGR3WAsmDGJz-QLRouz-Kowcnj5fpYs1qx4UnphWQ2joFnXgWXKwE3U3-3Sm3BFVpwOeCObjtXsa_XvLOeTZU2zVLzg73S4mAOTLsooR0uhRkhCjCQVXZqIzAKuIkP8hWvkps73YKo">
+</div>
+</div>
+<!-- Bottom Small Card: Protection -->
+<div class="md:col-span-6 md:row-span-1 group relative overflow-hidden bg-primary-container aurelia-border p-8 flex items-center">
+<div class="z-10 w-1/2">
+<h3 class="font-label-bold text-2xl mb-4 uppercase italic">Armor Gear</h3>
+<p class="font-body-sm text-on-tertiary-container uppercase">Ultimate Protection.</p>
+</div>
+<div class="absolute right-0 top-0 h-full w-1/2 overflow-hidden border-l-4 border-white">
+<img alt="Cases" class="h-full w-full object-cover opacity-60 group-hover:scale-110 transition-transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMYp8J7cF4LsO4Mjaee0mOdv3E6LoJlLLRNNs6BaD3InDpX5azcL9pG1M9CxK2jbttSEZpADsHpmT_ek4ni6PEhWjZRPiyfLjICNladVWWSVwJhOCDObF1qgoATh0z1UZPYwLWOBPUith1ueSTw5bGqu7e3EVlqV6Ltx5ecXihOVyf3DKXjXH8HYebjYBBjhF5Y1jDhtw3cNJA__4fW874zLZEaXLDVuwjeayrYBa5o_ztRO4dek0Y1KlVrb9fEjat-3MeEmzkyKM">
+</div>
+</div>
+</div>
+</section>
+<!-- Newsletter CTA -->
+<section class="px-margin-desktop py-24">
+<div class="bg-primary-container aurelia-border p-12 md:p-24 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-1/3 h-full opacity-5 pointer-events-none">
+<span class="material-symbols-outlined !text-[400px]" data-icon="shopping_bag">shopping_bag</span>
+</div>
+<div class="relative z-10 max-w-2xl">
+<h2 class="font-display-lg text-headline-lg text-white mb-8 uppercase italic">Join the Core</h2>
+<p class="font-body-lg text-on-tertiary-container mb-12 uppercase">Be the first to secure certified hardware restocks.</p>
+<form class="flex flex-col md:flex-row gap-0" onsubmit="event.preventDefault();">
+<input class="flex-grow px-6 py-5 bg-background text-white border-4 border-white focus:outline-none font-label-bold uppercase placeholder:text-outline" placeholder="YOUR ACCESS KEY (EMAIL)" type="email">
+<button class="bg-secondary-fixed text-on-secondary-fixed px-10 py-5 font-label-bold hover:bg-white transition-all border-4 border-white border-l-0 uppercase">SUBSCRIBE</button>
+</form>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer ({{DATA:COMPONENTS:COMPONENTS_14}}) -->
+<footer class="w-full bg-surface-container-lowest border-t-4 border-secondary-fixed grid grid-cols-1 md:grid-cols-2 gap-gutter px-margin-mobile md:px-margin-desktop py-section-padding flat no shadows">
+<div class="flex flex-col gap-8">
+<div class="font-display-2xl text-display-2xl text-secondary-fixed tracking-tighter leading-none">REPARO</div>
+<p class="font-body-md text-body-md text-on-surface max-w-md uppercase">Expert device solutions and premium hardware retail. Technical excellence you can trust.</p>
+<div class="flex gap-4">
+<a class="text-secondary-fixed hover:text-white" href="#"><span class="material-symbols-outlined !text-4xl">share</span></a>
+<a class="text-secondary-fixed hover:text-white" href="#"><span class="material-symbols-outlined !text-4xl">public</span></a>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-8">
+<div class="space-y-4">
+<h4 class="font-label-bold text-secondary-fixed uppercase tracking-widest">LINKS</h4>
+<ul class="space-y-2 font-body-md text-body-md">
+<li><a class="text-on-surface hover:text-secondary-fixed transition-colors" href="#">Terms of Service</a></li>
+<li><a class="text-on-surface hover:text-secondary-fixed transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="text-on-surface hover:text-secondary-fixed transition-colors" href="#">Contact Support</a></li>
+<li><a class="text-on-surface hover:text-secondary-fixed transition-colors" href="#">Repair Status</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h4 class="font-label-bold text-secondary-fixed uppercase tracking-widest">LEGAL</h4>
+<p class="text-on-surface font-body-md uppercase">© 2024 REPARO TECH. <br>ALL RIGHTS RESERVED.</p>
+</div>
+</div>
+</footer>
+<!-- FAB -->
+<button class="fixed bottom-8 right-8 bg-secondary-fixed text-on-secondary-fixed w-16 h-16 shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-40 group border-4 border-white">
+<span class="material-symbols-outlined !text-3xl" data-icon="support_agent">support_agent</span>
+</button>
+<script>
+    // Micro-interactions
+    document.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('mousedown', () => { btn.style.transform = 'translateY(2px)'; });
+        btn.addEventListener('mouseup', () => { btn.style.transform = 'translateY(0)'; });
+    });
+</script>
+</body></html>

@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sikkim Mobile Store - Easy Image Checklist</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Outfit:wght@400;600;800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <style>
+    :root {
+      --primary: #2D3FE7;
+      --secondary: #D4FF00;
+      --dark: #0F0F0F;
+      --card-bg: #18181B;
+      --border-color: #FFFFFF;
+      --text-muted: #A1A1AA;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--dark);
+      color: #FFFFFF;
+      font-family: 'Outfit', sans-serif;
+      padding: 40px 20px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    /* Header Design */
+    header {
+      background-color: var(--primary);
+      border: 4px solid var(--border-color);
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: 10px 10px 0px 0px var(--secondary);
+      position: relative;
+    }
+
+    .header-tag {
+      display: inline-block;
+      background-color: var(--secondary);
+      color: var(--dark);
+      padding: 4px 10px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 15px;
+      border: 2px solid var(--dark);
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 32px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      letter-spacing: -0.5px;
+    }
+
+    h1 span {
+      color: var(--secondary);
+      font-style: italic;
+    }
+
+    p.intro {
+      font-size: 14px;
+      color: #F4F4F5;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    /* Simple Guide Info */
+    .intro-bar {
+      background-color: #131313;
+      border: 3px solid var(--border-color);
+      padding: 20px;
+      margin-bottom: 40px;
+      display: grid;
+      grid-template-cols: 1fr;
+      gap: 15px;
+    }
+
+    @media (min-width: 600px) {
+      .intro-bar {
+        grid-template-cols: 1fr 1fr;
+      }
+    }
+
+    .info-item {
+      display: flex;
+      gap: 10px;
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+
+    .info-item .icon {
+      color: var(--secondary);
+      font-weight: bold;
+    }
+
+    /* Section Title */
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 22px;
+      text-transform: uppercase;
+      margin: 40px 0 20px 0;
+      border-bottom: 4px solid var(--border-color);
+      padding-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .badge {
+      background-color: var(--primary);
+      color: #FFFFFF;
+      font-size: 12px;
+      padding: 3px 8px;
+      border: 2px solid var(--border-color);
+    }
+
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-cols: 1fr;
+      gap: 30px;
+    }
+
+    @media (min-width: 768px) {
+      .grid {
+        grid-template-cols: 1fr 1fr;
+      }
+    }
+
+    /* Card Styling */
+    .card {
+      background-color: var(--card-bg);
+      border: 4px solid var(--border-color);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 6px 6px 0px 0px var(--primary);
+      border-color: var(--secondary);
+    }
+
+    .card.checked {
+      border-color: var(--secondary);
+    }
+
+    .card.checked::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 6px;
+      height: 100%;
+      background-color: var(--secondary);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .card-label {
+      background-color: var(--border-color);
+      color: var(--dark);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 10px;
+      padding: 2px 6px;
+      text-transform: uppercase;
+    }
+
+    /* Checkbox Styling */
+    .checkbox-wrap {
+      cursor: pointer;
+    }
+
+    .checkbox-wrap input {
+      display: none;
+    }
+
+    .checkbox-indicator {
+      width: 24px;
+      height: 24px;
+      border: 3px solid var(--border-color);
+      background-color: var(--dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .checkbox-wrap input:checked + .checkbox-indicator {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .checkbox-wrap input:checked + .checkbox-indicator::after {
+      content: "✓";
+      color: var(--dark);
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .card-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 18px;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .card-page {
+      font-size: 10px;
+      color: var(--secondary);
+      background-color: rgba(45, 63, 231, 0.25);
+      border: 1px solid rgba(212, 255, 0, 0.2);
+      padding: 2px 6px;
+      display: inline-block;
+      text-transform: uppercase;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      color: #D4D4D8;
+      margin-bottom: 15px;
+    }
+
+    /* Reference Image Display */
+    .reference-img-container {
+      margin-bottom: 15px;
+      border: 2px solid #3F3F46;
+      background-color: #09090B;
+      overflow: hidden;
+      aspect-ratio: 16/9;
+      position: relative;
+    }
+
+    .reference-img-container.portrait {
+      aspect-ratio: 4/5;
+    }
+
+    .reference-img-container img {
+      width: 100%;
+      height: 100%;
+      object-cover: cover;
+      display: block;
+    }
+
+    .reference-badge {
+      position: absolute;
+      bottom: 6px;
+      right: 6px;
+      background-color: rgba(0,0,0,0.75);
+      color: #FFFFFF;
+      font-size: 9px;
+      padding: 2px 5px;
+      text-transform: uppercase;
+      font-weight: bold;
+      border: 1px solid #52525B;
+    }
+
+    /* Simple Specs Box */
+    .card-specs {
+      background-color: var(--dark);
+      border: 2px solid #27272A;
+      padding: 10px;
+      font-size: 11px;
+      font-family: 'Space Grotesk', sans-serif;
+      text-transform: uppercase;
+    }
+
+    .card-specs div {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .card-specs div:last-child {
+      margin-bottom: 0;
+    }
+
+    .spec-name {
+      color: #8E8E93;
+    }
+
+    .spec-val {
+      color: #FFFFFF;
+      font-weight: bold;
+    }
+
+    /* Global Actions */
+    .actions {
+      margin-top: 40px;
+      border-top: 4px solid var(--border-color);
+      padding-top: 25px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    @media (min-width: 600px) {
+      .actions {
+        flex-direction: row;
+      }
+    }
+
+    .btn {
+      flex: 1;
+      padding: 15px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 14px;
+      border: 3px solid var(--border-color);
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-main {
+      background-color: var(--secondary);
+      color: var(--dark);
+      box-shadow: 4px 4px 0px 0px var(--border-color);
+    }
+
+    .btn-main:hover {
+      background-color: #FFFFFF;
+      box-shadow: 4px 4px 0px 0px var(--secondary);
+    }
+
+    .btn-sub {
+      background-color: var(--dark);
+      color: #FFFFFF;
+      box-shadow: 4px 4px 0px 0px var(--primary);
+    }
+
+    .btn-sub:hover {
+      background-color: var(--primary);
+      box-shadow: 4px 4px 0px 0px #FFFFFF;
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: var(--secondary);
+      color: var(--dark);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 10px 20px;
+      border: 3px solid var(--dark);
+      box-shadow: 3px 3px 0px 0px #FFFFFF;
+      z-index: 100;
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+      font-size: 12px;
+    }
+
+    #toast.active {
+      opacity: 1;
+    }
+
+    @media print {
+      body {
+        background-color: #FFFFFF !important;
+        color: #000000 !important;
+        padding: 10px;
+      }
+      header, .intro-bar, .card, .btn, .card-specs {
+        border-color: #000000 !important;
+        background-color: #FFFFFF !important;
+        color: #000000 !important;
+        box-shadow: none !important;
+      }
+      .card-desc, .spec-name {
+        color: #333333 !important;
+      }
+      .header-tag, .card-label, .card-page, .badge {
+        background-color: #F4F4F5 !important;
+        color: #000000 !important;
+        border-color: #000000 !important;
+      }
+      .btn {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    
+    <!-- Branding Header -->
+    <header>
+      <div class="header-tag">Photos Check-sheet for Sikkim Mobile Store</div>
+      <h1>Easy Store Photo Checklist</h1>
+      <p class="intro">Please click or take photos of your real shop based on the 12 reference examples below to replace the website's mock images!</p>
+    </header>
+
+    <!-- Quick guidelines -->
+    <div class="intro-bar">
+      <div class="info-item">
+        <span class="icon">📷</span>
+        <div>
+          <strong>Photo Quality:</strong>
+          <p style="color: var(--text-muted); font-size: 12px; margin-top: 2px; text-transform: none;">Use a normal smartphone in bright light. Please keep photos clean and sharp.</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <span class="icon">📁</span>
+        <div>
+          <strong>How to send:</strong>
+          <p style="color: var(--text-muted); font-size: 12px; margin-top: 2px; text-transform: none;">Save all photos and email them, or share via a WhatsApp or Google Drive link.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 1: CORE PHOTOS -->
+    <div class="section-title">
+      <span>1. Primary Shop & Work Photos</span>
+      <span class="badge">5 Photos Required</span>
+    </div>
+
+    <div class="grid">
+      
+      <!-- Photo 1: Hero Banner -->
+      <div class="card" id="c-hero">
+        <div>
+          <div class="card-top">
+            <span class="card-label">Main Photo</span>
+            <label class="checkbox-wrap">
+              <input type="checkbox" onchange="clickCard('c-hero')">
+              <div class="checkbox-indicator"></div>
+            </label>
+          </div>
+          <h3 class="card-title">1. Repairing a Mobile Phone</h3>
+          <span class="card-page">Homepage Banner</span>
+          <p class="card-desc">A picture showing a technician repairing a smartphone (using a screwdriver, tweezers, or hot-air tool on a workspace table). Proves real repair expertise.</p>
+          
+          <!-- Reference Image -->
+          <div class="reference-img-container">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBhBpJgJLJnQkizRnssrlQwcp6RiX2Ow5j69_Gx2hKqaYF0nldBuFeKq6ezzvNXQSpPwf0EaS7Ihi-Z5HaCWe-6w-Esq9uz2UY8TzK0FGqPwrt24iA7YuS9itBBMWsQcQ_kvpk093ms3iEAynmiiNPMVDrWzlc8HXQt3GPTig9SvbWP_5iX98owpRMFEKwvjUjKRLzp973qBXTpp985XBkz1ZlmuqbuqtkQVaiiYsjAUyQL7leBZrJTzKB6kGPmqHDaFV5XQSpnxo" alt="Reference: Repairing a mobile phone">
+            <span class="reference-badge">Example Reference Photo</span>
+          </div>
+        </div>
+        <div class="card-specs">
+          <div><span class="spec-name">Photo Shape</span><span class="spec-val">Wide (Landscape 16:9)</span></div>
+          <div><span class="spec-name">Filename to save</span><span class="spec-val">hero.jpg</span></div>
+        </div>
+      </div>
+
+      <!-- Photo 2: Close-up Diagnostic -->
+      <div class="card" id="c-microscope">
+        <div>
+          <div class="card-top">
+            <span class="card-label">Required</span>
+            <label class="checkbox-wrap">
+              <input type="checkbox" onchange="clickCard('c-microscope')">
+              <div class="checkbox-indicator"></div>
+            </label>
+          </div>
+          <h3 class="card-title">2. Microscope Board Diagnosis</h3>
+          <span class="card-page">Homepage Middle Section</span>
+          <p class="card-desc">An extreme close-up of a mobile circuit board under a microscope, or a phone board being examined. Highlights high-precision service skills.</p>
+          
+          <!-- Reference Image -->
+          <div class="reference-img-container portrait">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9YIx3KwYnT4H97-16ElMDnptNAd9FWQ2Hs3itjueeC7My7_gxxF1JRY4mj-HI4hK6bsrfR0wZqjYrEXDuxv-XwDIAuOIFw38MFTZn0vj6gGkB8XqFzp2QIHPDO2SMuP9sUrq3UgLEGyAMZStfsRNXetMjq_LihYBtXDTJwY7yIWFGsnQ515SqJ-b94D7tbxfqHZjjPeqITt2_pRLW4CUd3grYL9VLDJxUSPeHwz76hYk-oy8ypG9JT1tf_NRvPbN3p1Z3pVSIu68" alt="Reference: Microscope board work">
+            <span class="reference-badge">Example Reference Photo</span>
+          </div>
+        </div>
+        <div class="card-specs">
+          <div><span class="spec-name">Photo Shape</span><span class="spec-val">Tall (Portrait 4:5)</span></div>
+          <div><span class="spec-name">Filename to save</span><span class="spec-val">microscope.jpg</span></div>
+        </div>
+      </div>
+
+      <!-- Photo 3: Workshop About -->
+      <div class="card" id="c-workshop">
+        <div>
+          <div class="card-top">
+            <span class="card-label">Required</span>
+            <label class="checkbox-wrap">
+              <input type="checkbox" onchange="clickCard('c-workshop')">
+              <div class="checkbox-indicator"></div>
+            </label>
+          </div>
+          <h3 class="card-title">3. Your Work Bench & Tools</h3>
+          <span class="card-page">About Us Page Banner</span>
+          <p class="card-desc">A wide picture showing the actual work table, repair tools, replacement parts, and test meters neatly set up in your shop.</p>
+          
+          <!-- Reference Image -->
+          <div class="reference-img-container">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBT2mWEBBmHtH5_YDryF-FPppjmv88CpLj5NuOTG4LSYHTumA3mcmZRi_i_aSYi2Y5us6Y81DPrDUMcla2n6B5QLiNtv4bvvqtemVpEM8KZB7jqtvtGz_AdVDsRTaH1qGymUfofEqzwSfw1puTCHyoUTVWaubNW6gWBsys9ji0Aq4N9zx5MmqxigUuZqzIBvZk3CAbZ06pZ-A0BvWQp-VxITxoHGZg2iibAFUao4wIDh3DM_aTY-cwLVIWlpHyccByTtR0odw-jL4" alt="Reference: Work table & tools">
+            <span class="reference-badge">Example Reference Photo</span>
+          </div>
+        </div>
+        <div class="card-specs">
+          <div><span class="spec-name">Photo Shape</span><span class="spec-val">Wide (Landscape 16:9)</span></div>
+          <div><span class="spec-name">Filename to save</span><span class="spec-val">workshop.jpg</span></div>
+        </div>
+      </div>
+
+      <!-- Photo 4: Shop front/Staff -->
+      <div class="card" id="c-team">
+        <div>
+          <div class="card-top">
+            <span class="card-label">Required</span>
+            <label class="checkbox-wrap">
+              <input type="checkbox" onchange="clickCard('c-team')">
+              <div class="checkbox-indicator"></div>
+            </label>
+          </div>
+          <h3 class="card-title">4. Real Storefront / Owners Photo</h3>
+          <span class="card-page">Contact Page Header</span>
+          <p class="card-desc">A friendly photo showing the shop storefront entrance, or a smiling photo of the shop owner/team members. Increases customer trust.</p>
+          
+          <!-- Reference Image -->
+          <div class="reference-img-container">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhH18cb125ILOyrRN-mpiGajBr1kEdmJYf01iz5GsWZozSgQIgRA36VMIyFPskGTMCuDzia56rhd86pWS6DJDz3QQZeQ7ULDGNMagSE_AsSd4ZNvF_hW1Buj2L0kyDq5bYS3UOnYr4UTuZFWugyrF26fMaQS38sS2lgPiIvy0S1ynXIm4Sm-geTAlyhSAgk3T2XkWmAMTKuZ7mE7rGOJaXikrxvoCpyxyvd48gISW-DDatFtRw4kRv1X1S-QaeUIIXg0Q32ZnknXo" alt="Reference: Storefront team shot">
+            <span class="reference-badge">Example Reference Photo</span>
+          </div>
+        </div>
+        <div class="card-specs">
+          <div><span class="spec-name">Photo Shape</span><span class="spec-val">Wide (Landscape 4:3)</span></div>
+          <div><span class="spec-name">Filename to save</span><span class="spec-val">team.jpg</span></div>
+        </div>
+      </div>
+
+      <!-- Photo 5: Services Hero -->
+      <div class="card" id="c-services">
+        <div>
+          <div class="card-top">
+            <span class="card-label">Required</span>
+            <label class="checkbox-wrap">
+              <input type="checkbox" onchange="clickCard('c-services')">
+              <div class="checkbox-indicator"></div>
+            </label>
+          </div>
+          <h3 class="card-title">5. Multiple Screens & Repair Tools</h3>
+          <span class="card-page">Services Page Header</span>
+          <p class="card-desc">A display layout of mobile phone displays, batteries, testing tools, or parts laid out beautifully to reflect various repairs done.</p>
+          
+          <!-- Reference Image -->
+          <div class="reference-img-container">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiAeReALh7jto6JtI7X5EUnN00_lDqaxYGKODampmU6xgacSauMrYA0ZnKJ0dO6zJTdsvDraZWfUYG0kYYpo2dGi2_H2xOIskIuh4Ex4OIbdXpGVoDd3uvd2CpYYgQahgGfIKqqImWkkiBrLZtgB2O2JuM3KJm_ycYtGaefnigLHdc4JhsES0rveyYZmiT8NvLuEUZV0STAA5bOUqG_Sry30BNR4F_o8DoXuHHxWL4gBDTkR3mZoT9ocW77Qgpvm-ncs8JTLSApks" alt="Reference: Parts & Tools setup">
+            <span class="reference-badge">Example Reference Photo</span>
+          </div>
+        </div>
+        <div class="card-specs">
+          <div><span class="spec-name">Photo Shape</span><span class="spec-val">Wide (Landscape 16:9)</span></div>
+          <div><span class="spec-name">Filename to save</span><span class="spec-val">services_hero.jpg</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SECTION 2: SHOP AND CATALOGUE -->
+    <div class="section-title">
+      <span>2. Tech Shop & Sales Displays</span>
+      <span class="badge">3 Photos Recommended</span>
+    </div>
+
+    <div class="grid">
+      
+      <!-- Photo 6: Shop Hero mobiles counter -->
+      <div class="card" id="c-shop-hero">
+        <div>
+          <div class="card-top">
+            <span class="card-label">Recommended</span>
+            <label class="checkbox-wrap">
+              <input type="checkbox" onchange="clickCard('c-shop-hero')">
+              <div class="checkbox-indicator"></div>
+            </label>
+          </div>
+          <h3 class="card-title">6. Mobile Phones Showcase Counter</h3>
+          <span class="card-page">Tech Shop Header</span>
+          <p class="card-desc">A picture of your store counter showing smartphone box packs, used mobiles for sale, or key flagship phones displayed on a clean shelf.</p>
+          
+          <!-- Reference Image -->
+          <div class="reference-img-container">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLQ0cvGZnKhmbecVL_3bFzAXOZJOUFfy-W8PICiK2apwQMYNMXliu6pYA2awU4kSSp-qHYSUBp1YF_i9UxoVRQYJVnaGEVlqSonoY12-fvzxPxHhUJe-TajZHFpyoSeGzV0mMYMJMFmYNNWoZXwYPs86uTZPv4TaZiLmQsg3zN6HfQYE459Vqf7f7irVK_rRfimefUKsAdrLGwPKErfXNwRkVVN4SR6iVhX1utANjwLpzhX8mVTAPEBdHBvUs_uc0cXcaUCf_vgH4" alt="Reference: Phones on counter">
+            <span class="reference-badge">Example Reference Photo</span>
+          </div>
+        </div>
+        <div class="card-specs">
+          <div><span class="spec-name">Photo Shape</span><span class="spec-val">Wide (Landscape 16:9)</span></div>
+          <div><span class="spec-name">Filename to save</span><span class="spec-val">shop_hero.jpg</span></div>
+        </div>
+      </div>
+
+      <!-- Photo 7: Power Chargers display -->
+      <div class="card" id="c-shop-acc">
+        <div>
+          <div class="card-top">
+            <span class="card-label">Recommended</span>
+            <label class="checkbox-wrap">
+              <input type="checkbox" onchange="clickCard('c-shop-acc')">
+              <div class="checkbox-indicator"></div>
+            </label>
+          </div>
+          <h3 class="card-title">7. Charger & Cable Stock</h3>
+          <span class="card-page">Shop Page Charger Box</span>
+          <p class="card-desc">An arranged layout showing premium phone chargers, sturdy braided cables, power adapters, or battery banks in their packaging.</p>
+          
+          <!-- Reference Image -->
+          <div class="reference-img-container">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZcOj1KxWhAzznR2D7z2HfiGUr5oHeNgCW5C3Q9RMJAYAlFpS1sI0oj9lL_qQ__F8caKfGICIU4UhbazGNp83LQe7C3O5w4GEa7D2Au-ypQg3hY8UM89_mJBBhmlOL8AHOrACnNzsT_bsqCGEQOf70_MCnhY2ai9oFXPM6o9ml9gCXTgyQUH3O8oMHR8PT2z4uJ1G_e0slo1N58CuY_YqYXPo0k4lqdzUpLf1OC9BZf11nkeTKHfU_gwryevAjx-h8GkokZpS_dqA" alt="Reference: Chargers setup">
+            <span class="reference-badge">Example Reference Photo</span>
+          </div>
+        </div>
+        <div class="card-specs">
+          <div><span class="spec-name">Photo Shape</span><span class="spec-val">Square (1:1)</span></div>
+          <div><span class="spec-name">Filename to save</span><span class="spec-val">acc_collage.jpg</span></div>
+        </div>
+      </div>
+
+      <!-- Photo 8: Audio Headphones display -->
+      <div class="card" id="c-shop-audio">
+        <div>
+          <div class="card-top">
+            <span class="card-label">Recommended</span>
+            <label class="checkbox-wrap">
+              <input type="checkbox" onchange="clickCard('c-shop-audio')">
+              <div class="checkbox-indicator"></div>
+            </label>
+          </div>
+          <h3 class="card-title">8. Headphones & TWS Earbuds Display</h3>
+          <span class="card-page">Shop Page Audio Box</span>
+          <p class="card-desc">An arranged display of overhead headphones, Bluetooth earplugs, wireless speakers, or premium neckbands in the shop.</p>
+          
+          <!-- Reference Image -->
+          <div class="reference-img-container">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBs-si4FteTtr3V-2tNXW_y29Qa91j_1WCujL5clhYTwfJITDkmRA-bJ7cmlJOeAGQreATi2OXZL0Dnw7BfjvNS5RWP4fjjLWCNF2blOv3dnncz4pRfFEgQ3L98THh1kmke_dGR3WAsmDGJz-QLRouz-Kowcnj5fpYs1qx4UnphWQ2joFnXgWXKwE3U3-3Sm3BFVpwOeCObjtXsa_XvLOeTZU2zVLzg73S4mAOTLsooR0uhRkhCjCQVXZqIzAKuIkP8hWvkps73YKo" alt="Reference: Headphones arrangement">
+            <span class="reference-badge">Example Reference Photo</span>
+          </div>
+        </div>
+        <div class="card-specs">
+          <div><span class="spec-name">Photo Shape</span><span class="spec-val">Square (1:1)</span></div>
+          <div><span class="spec-name">Filename to save</span><span class="spec-val">audio_collage.jpg</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SECTION 3: WORK GALLERY PHOTOS -->
+    <div class="section-title">
+      <span>3. Work Gallery & Staff Photos</span>
+      <span class="badge">4 Photos Optional</span>
+    </div>
+
+    <div class="grid">
+      
+      <!-- Photo 9: Repair display -->
+      <div class="card" id="c-gal-screen">
+        <div>
+          <div class="card-top">
+            <span class="card-label">Optional</span>
+            <label class="checkbox-wrap">
+              <input type="checkbox" onchange="clickCard('c-gal-screen')">
+              <div class="checkbox-indicator"></div>
+            </label>
+          </div>
+          <h3 class="card-title">9. Screen Replacement Result</h3>
+          <span class="card-page">Work Gallery Grid A</span>
+          <p class="card-desc">Close-up picture of a completed display repair, showing a pristine, bright, and shiny smartphone screen turned on.</p>
+          
+          <!-- Reference Image -->
+          <div class="reference-img-container">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCoquSCaKw1uTdjz1ynDj64oOBPKqOgyAJm9ZZoDbEV2NuiznVnNNyD4zuye6zWNKIHDFAEqXoPOV9oeAIz_pRrSGHpyL83QNf3IFqgIkUOJ1IvqYpxOW4lhiYkATnWkd2FMftIW6A0keiKxeHVecj9qMB132ALr31DYTaMDmrCGBaDsYKzcVfl63YrYqnmaEmQpYrwa2QYm8JP5pb_SeZncaXqOAjVO_9YVuRfAHNi0S_pCqSpSjVrbidY51RQneT9ZlWF7CQawU8" alt="Reference: Done screen swap">
+            <span class="reference-badge">Example Reference Photo</span>
+          </div>
+        </div>
+        <div class="card-specs">
+          <div><span class="spec-name">Photo Shape</span><span class="spec-val">Wide (Landscape 4:3)</span></div>
+          <div><span class="spec-name">Filename to save</span><span class="spec-val">gal_screen.jpg</span></div>
+        </div>
+      </div>
+
+      <!-- Photo 10: Microscope micro-soldering -->
+      <div class="card" id="c-gal-board">
+        <div>
+          <div class="card-top">
+            <span class="card-label">Optional</span>
+            <label class="checkbox-wrap">
+              <input type="checkbox" onchange="clickCard('c-gal-board')">
+              <div class="checkbox-indicator"></div>
+            </label>
+          </div>
+          <h3 class="card-title">10. Microsoldering under microscope</h3>
+          <span class="card-page">Work Gallery Grid B</span>
+          <p class="card-desc">Motherboard repairing using high magnification, showing fine soldering wire or micro chip components closely.</p>
+          
+          <!-- Reference Image -->
+          <div class="reference-img-container">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRiJf2n6HAIi2xcbCXSrt-dmf9-yCBs4eUnoBrVMtHbvyUcOXhLJgXx2Emgrf11OvIcUP7fHF6u3iEdFvCwTtpSmpjYMKkjV8santgVUvfIlzpaFbi6HtfJOboQutyzsR1ABGwl7S3k-VE8WtO2-aLEutey9Bsak4vVnts0khrKy9d5izDZiwmffwonmsuWTm5g0c3ubveaiBPb-HpiCyfaI1WB0vLsHrAGAj_zC6BmFSqqQKfZcZleuaJJR10z32w8Ea-8MqMb1o" alt="Reference: Micro soldering work">
+            <span class="reference-badge">Example Reference Photo</span>
+          </div>
+        </div>
+        <div class="card-specs">
+          <div><span class="spec-name">Photo Shape</span><span class="spec-val">Wide (Landscape 4:3)</span></div>
+          <div><span class="spec-name">Filename to save</span><span class="spec-val">gal_board.jpg</span></div>
+        </div>
+      </div>
+
+      <!-- Photo 11: Showroom Accessories racks -->
+      <div class="card" id="c-gal-racks">
+        <div>
+          <div class="card-top">
+            <span class="card-label">Optional</span>
+            <label class="checkbox-wrap">
+              <input type="checkbox" onchange="clickCard('c-gal-racks')">
+              <div class="checkbox-indicator"></div>
+            </label>
+          </div>
+          <h3 class="card-title">11. Shop Showroom Accessories Racks</h3>
+          <span class="card-page">Work Gallery Grid C</span>
+          <p class="card-desc">A wider photo showing the organized showroom display racks, wall-mounted hangers, or shelves of your actual shop entrance area.</p>
+          
+          <!-- Reference Image -->
+          <div class="reference-img-container">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAbQ9VrB_e833FTES7DLnyRgQqsMB5iaZwk38lJIyRCUC6X8RRW56eMxIzWBsbBLTzPoflnYCehJ3C92SVtgIcIp_eb-Aw0BlhAjx__2uWNT23u-5HBoPSu4CExsmdK5IM_MCnCPvAoX6zUpj2bL6wDh3pRMaXurEKIeXQVwCctNWY_UN0Iz6gdXbRZ0P1Udbsykrrn-ZumIeOeICRLq1k4dMRbYp1uk1xqR8545dV5T58WVC_LwIc9h4Rmuefd_vAIwfMcbBCekM" alt="Reference: Organized shop racks">
+            <span class="reference-badge">Example Reference Photo</span>
+          </div>
+        </div>
+        <div class="card-specs">
+          <div><span class="spec-name">Photo Shape</span><span class="spec-val">Wide (Landscape 4:3)</span></div>
+          <div><span class="spec-name">Filename to save</span><span class="spec-val">gal_showroom.jpg</span></div>
+        </div>
+      </div>
+
+      <!-- Photo 12: Lead Technician Headshot -->
+      <div class="card" id="c-gal-tech">
+        <div>
+          <div class="card-top">
+            <span class="card-label">Optional</span>
+            <label class="checkbox-wrap">
+              <input type="checkbox" onchange="clickCard('c-gal-tech')">
+              <div class="checkbox-indicator"></div>
+            </label>
+          </div>
+          <h3 class="card-title">12. Lead Technician Profile</h3>
+          <span class="card-page">About Us Profile</span>
+          <p class="card-desc">A high-quality, friendly headshot photo of the primary repair expert or shop owner of Sikkim Mobile Store to display on the profile card.</p>
+          
+          <!-- Reference Image -->
+          <div class="reference-img-container portrait">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDHg_Lpw8e15jdzJeedPHbN01o_J3KudzpAl92VY4Y3IAn-MCcAaTtJbB2Ex5BkarHLaj6Mftsf-KtUQq1lJHUGnmlVNyICROuMSPxGu8IsUi5rQAf3hE9QoVtS2mWMRY6oBaIMx0Qoresx_0ANqZISZLO1t0WbczBXlDoRBsjggVqzFfOtUNyLFNKW51Fu1Gkr7pcVPg0hu8KwXMAgPMENOhokBorCCUg5Yhq-Q2_efbdZY8a2g0kV0K_2FTLryygvYvuXojzxg8" alt="Reference: Headshot portrait">
+            <span class="reference-badge">Example Reference Photo</span>
+          </div>
+        </div>
+        <div class="card-specs">
+          <div><span class="spec-name">Photo Shape</span><span class="spec-val">Tall (Portrait 4:5)</span></div>
+          <div><span class="spec-name">Filename to save</span><span class="spec-val">technician.jpg</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Actions -->
+    <div class="actions">
+      <button class="btn btn-main" onclick="window.print()">
+        <span class="material-symbols-outlined">print</span>
+        Print Checklist for Shop Owner
+      </button>
+      <button class="btn btn-sub" onclick="exportDataList()">
+        <span class="material-symbols-outlined">download</span>
+        Save Text Checklist
+      </button>
+    </div>
+
+  </div>
+
+  <div id="toast">Checklist Progress Saved!</div>
+
+  <script>
+    // LocalStorage checkbox persistence
+    document.addEventListener("DOMContentLoaded", () => {
+      const boxes = document.querySelectorAll("input[type='checkbox']");
+      boxes.forEach((box, i) => {
+        const key = `img_check_${i}`;
+        const saved = localStorage.getItem(key);
+        if (saved === "true") {
+          box.checked = true;
+          const card = box.closest(".card");
+          if (card) card.classList.add("checked");
+        }
+      });
+    });
+
+    function clickCard(cardId) {
+      const card = document.getElementById(cardId);
+      const box = card.querySelector("input[type='checkbox']");
+      const i = Array.from(document.querySelectorAll("input[type='checkbox']")).indexOf(box);
+      
+      if (box.checked) {
+        card.classList.add("checked");
+        localStorage.setItem(`img_check_${i}`, "true");
+      } else {
+        card.classList.remove("checked");
+        localStorage.setItem(`img_check_${i}`, "false");
+      }
+
+      showToast();
+    }
+
+    function showToast() {
+      const toast = document.getElementById("toast");
+      toast.classList.add("active");
+      setTimeout(() => {
+        toast.classList.remove("active");
+      }, 2000);
+    }
+
+    function exportDataList() {
+      const cards = Array.from(document.querySelectorAll(".card"));
+      const content = cards.map(c => {
+        const title = c.querySelector(".card-title").innerText;
+        const page = c.querySelector(".card-page").innerText;
+        const desc = c.querySelector(".card-desc").innerText;
+        const specs = Array.from(c.querySelectorAll(".card-specs div")).map(s => {
+          const l = s.querySelector(".spec-name").innerText;
+          const v = s.querySelector(".spec-val").innerText;
+          return `${l}: ${v}`;
+        }).join(" | ");
+        const isDone = c.querySelector("input[type='checkbox']").checked ? "✓ RECEIVED" : "☐ PENDING";
+        return `[${isDone}] ${title}\nPage: ${page}\nDetails: ${desc}\nSpecs: ${specs}\n`;
+      }).join("\n==================================\n\n");
+
+      const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "sikkim_mobile_store_photos_checklist.txt";
+      link.click();
+    }
+  </script>
+
+</body>
+</html>
