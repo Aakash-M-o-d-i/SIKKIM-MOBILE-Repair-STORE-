@@ -66,7 +66,7 @@ export default function CartDrawer({ isOpen, onClose, cartItems, updateQuantity,
                   </div>
                   <div className="flex items-center justify-between mt-2">
                     <span className="text-secondary-fixed font-black text-lg italic">
-                      ${item.price.toFixed(2)}
+                      ₹{item.price.toLocaleString('en-IN')}
                     </span>
                     
                     {/* Quantity Controls */}
@@ -109,7 +109,7 @@ export default function CartDrawer({ isOpen, onClose, cartItems, updateQuantity,
             <div className="flex justify-between items-center text-white">
               <span className="font-display font-bold uppercase tracking-wider">Subtotal</span>
               <span className="font-display font-black text-3xl text-secondary-fixed italic">
-                ${totalPrice.toFixed(2)}
+                ₹{totalPrice.toLocaleString('en-IN')}
               </span>
             </div>
             <p className="text-[12px] text-zinc-500 uppercase">Shipping and taxes calculated at checkout.</p>

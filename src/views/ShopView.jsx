@@ -11,7 +11,7 @@ export default function ShopView({ addToCart }) {
     {
       id: 'prod-s24',
       name: 'Flagship Galaxy S24 Ultra',
-      price: 1199.00,
+      price: 124999,
       category: 'mobiles',
       badge: 'NEW',
       image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDiKuJECt_7i8G8vXLNlSZ2R071gg-iIVr6xTVPHVFdBe_rd0tJay5Gw8r9T9tZlJdXTrZ4Q3r5H92A4i1NCkef-UEeEHRMDfzITyY4zwRPAKAKgNg-Xhgk7FzVuUpKVFshP5Dz5MlsA6x7ihW0tYCxPt8GW4rquQQ4NXzEowvq-rnpn_J3TAfFNSvd0YklCmMpro27OeKRXYOfrJ7aVp7sVHOLwIOqW_PSXpFivo7TRn_DqENFl7orJ_PnwOzeAAxFT1GtwjCqxTo'
@@ -19,7 +19,7 @@ export default function ShopView({ addToCart }) {
     {
       id: 'prod-ip15',
       name: 'iPhone 15 Pro (Used)',
-      price: 849.00,
+      price: 65000,
       category: 'mobiles',
       badge: 'CERTIFIED',
       image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuB_9Nv7JgdIj1yTmtfgSfH27lu5lAIvkY16lPgsKnmlqwfswWEs2G-xTZNuuZTrajtjDWb5nZbJDduN1EsWooVMdHUgkZz7uxaTnzUyh4znsD8TEs2RDCtYFlRnBcJPlezkBP_h7RMK63Q6bASbpKO6s0lqCtcJnWjInLFmfEvJ1dcZXqXoY3PGtkL9Uxh1jtyriKnzQdfDfG2uO7iLwpLql3t7gIn--JrTq9gbZl7iSGSgynSWT-z7lJXFn4IgY7GdwriUvxHeffM'
@@ -27,7 +27,7 @@ export default function ShopView({ addToCart }) {
     {
       id: 'prod-zflip',
       name: 'Galaxy Z Flip 5',
-      price: 999.00,
+      price: 89999,
       category: 'mobiles',
       badge: 'NEW',
       image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBEdx4ygg1hxLuY1RJGKdGgt3f9Txh2zk2Z6sakSnsH7nAU7pUO_jrzfZPDzKlIIdoWlylutk4t37QX3ktEISs054yLstGHXUPeHuCTEoYEMz28qpkIaBL3uJlofK235KYEnS-j61R5FgDNsKnaSSzZqL9uXtZod074pMu6TvTHZzP0RbbaVnBBluF6aht5ie4LonIa-S-Fe8RjfvB1ZrdQ9jYiLS6I_qVPMSINBBml_hPXdv7nNqwEQQYmHEfrqbab5wnm5RrWdb8'
@@ -35,7 +35,7 @@ export default function ShopView({ addToCart }) {
     {
       id: 'prod-audio',
       name: 'Premium High-Fidelity Audio',
-      price: 299.00,
+      price: 4999,
       category: 'audio',
       badge: 'POPULAR',
       image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDZcOj1KxWhAzznR2D7z2HfiGUr5oHeNgCW5C3Q9RMJAYAlFpS1sI0oj9lL_qQ__F8caKfGICIU4UhbazGNp83LQe7C3O5w4GEa7D2Au-ypQg3hY8UM89_mJBBhmlOL8AHOrACnNzsT_bsqCGEQOf70_MCnhY2ai9oFXPM6o9ml9gCXTgyQUH3O8oMHR8PT2z4uJ1G_e0slo1N58CuY_YqYXPo0k4lqdzUpLf1OC9BZf11nkeTKHfU_gwryevAjx-h8GkokZpS_dqA'
@@ -43,7 +43,7 @@ export default function ShopView({ addToCart }) {
     {
       id: 'prod-charger',
       name: 'Super High-Speed Charger',
-      price: 49.00,
+      price: 1499,
       category: 'chargers',
       badge: 'ESSENTIAL',
       image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBs-si4FteTtr3V-2tNXW_y29Qa91j_1WCujL5clhYTwfJITDkmRA-bJ7cmlJOeAGQreATi2OXZL0Dnw7BfjvNS5RWP4fjjLWCNF2blOv3dnncz4pRfFEgQ3L98THh1kmke_dGR3WAsmDGJz-QLRouz-Kowcnj5fpYs1qx4UnphWQ2joFnXgWXKwE3U3-3Sm3BFVpwOeCObjtXsa_XvLOeTZU2zVLzg73S4mAOTLsooR0uhRkhCjCQVXZqIzAKuIkP8hWvkps73YKo'
@@ -51,7 +51,7 @@ export default function ShopView({ addToCart }) {
     {
       id: 'prod-case',
       name: 'Armor Protective Case',
-      price: 39.00,
+      price: 999,
       category: 'protection',
       badge: 'SHIELD',
       image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBMYp8J7cF4LsO4Mjaee0mOdv3E6LoJlLLRNNs6BaD3InDpX5azcL9pG1M9CxK2jbttSEZpADsHpmT_ek4ni6PEhWjZRPiyfLjICNladVWWSVwJhOCDObF1qgoATh0z1UZPYwLWOBPUith1ueSTw5bGqu7e3EVlqV6Ltx5ecXihOVyf3DKXjXH8HYebjYBBjhF5Y1jDhtw3cNJA__4fW874zLZEaXLDVuwjeayrYBa5o_ztRO4dek0Y1KlVrb9fEjat-3MeEmzkyKM'
@@ -168,7 +168,7 @@ export default function ShopView({ addToCart }) {
                   </h4>
                   <div className="flex justify-between items-center">
                     <span className="bg-secondary-fixed text-black px-4 py-1.5 font-display font-black text-xl italic border-2 border-black">
-                      ${prod.price.toFixed(2)}
+                      ₹{prod.price.toLocaleString('en-IN')}
                     </span>
                     <span className="text-zinc-500 font-display font-black text-xs uppercase">{prod.category}</span>
                   </div>
